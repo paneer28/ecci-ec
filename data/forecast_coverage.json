@@ -1,0 +1,22 @@
+{
+ "backtest_youth_1": {
+  "n": 92,
+  "inside": 67,
+  "share": 0.728
+ },
+ "backtest_youth_3": {
+  "n": 85,
+  "inside": 61,
+  "share": 0.718
+ },
+ "backtest2_youth_6": {
+  "n": 74,
+  "inside": 47,
+  "share": 0.635
+ },
+ "backtest2_youth_12": {
+  "n": 58,
+  "inside": 24,
+  "share": 0.414
+ }
+}

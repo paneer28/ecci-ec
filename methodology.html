@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Methodology · ECCI-EC</title>
+<meta name="description" content="How the Emerging Consumer Confidence Index (ECCI-EC) is built: sources, construction, limitations and changelog.">
+<meta name="color-scheme" content="dark light">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='6' fill='%233f5a2a'/%3E%3Ctext x='20' y='27' text-anchor='middle' font-family='Georgia' font-size='19' fill='%23dcb65c'%3EEC%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..600&family=Geist+Mono:wght@400;500;700&family=Instrument+Serif:ital@0;1&family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..500&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<script>(function(){var h=new Date().getHours(),t=h<5||h>=20?'dark':h>=8&&h<15?'light':'noon';try{var c=localStorage.getItem('ecci-theme-choice');if(c==='light'||c==='dark'||c==='noon')t=c;}catch(e){}document.documentElement.dataset.theme=t;})();</script>
+</head>
+<body data-page="methodology">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="site-header__top">
+    <a class="logo" href="index.html" aria-label="ECCI-EC home">ECCI-EC</a>
+    <nav class="nav" aria-label="Primary"><a href="index.html#findings">Findings</a><span class="sep" aria-hidden="true">·</span><a href="releases.html">Releases</a><span class="sep" aria-hidden="true">·</span><a href="methodology.html" aria-current="page">Methodology</a></nav>
+  </div>
+  <div class="site-header__sub">
+    <span class="mono-label bracket" id="section-label">Methodology</span>
+    <div class="theme-picker" role="group" aria-label="Theme">
+      <button type="button" data-theme-opt="light" aria-label="Morning theme" style="--in-delay:0ms;--out-delay:120ms"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.2v3M12 18.8v3M2.2 12h3M18.8 12h3M5.1 5.1l2.1 2.1M16.8 16.8l2.1 2.1M5.1 18.9l2.1-2.1M16.8 7.2l2.1-2.1"/></svg></button>
+      <button type="button" data-theme-opt="noon" aria-label="Noon theme" style="--in-delay:60ms;--out-delay:60ms"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7.4" fill="currentColor" stroke="currentColor" stroke-width="1"/></svg></button>
+      <button type="button" data-theme-opt="dark" aria-label="Night theme" style="--in-delay:120ms;--out-delay:0ms"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1" aria-hidden="true"><path d="M15.2 2.8a9.4 9.4 0 1 0 6 13.4A8 8 0 0 1 15.2 2.8Z"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="main" class="page">
+  <div class="page-hero">
+    <span class="mono-label bracket">How the index is built</span>
+    <h1 class="display-xl fill-words">Methodology:</h1>
+    <p class="intro">Sources, construction, limitations and changes. The current calculation is version 2.0.</p>
+    <nav class="toc" aria-label="On this page" style="margin-top:26px">
+      <a href="#measures">What it measures</a><a href="#reading">Reading the number</a><a href="#dimensions">The five dimensions</a><a href="#built">How it's built</a><a href="#checks">Does it hold up?</a><a href="#forecast">Can it see ahead?</a><a href="#cannot">What it can't tell you</a><a href="#timing">Timing and revisions</a><a href="#notes">Data notes</a><a href="#limitations">Known limitations</a><a href="#changelog">Changelog</a>
+    </nav>
+  </div>
+  <div class="method">
+  <section class="method-sec" id="measures" data-label="What the index measures">
+    <div><span class="mono-label bracket">What the index measures</span><h2>What the index measures</h2></div>
+    <div><div class="body-copy"><p class="serif-lede" style="margin:0">The ECCI-EC tracks the economic conditions young Americans (ages 16–29) face, using only public, non-survey data. It combines 25 monthly indicators into five dimensions and then into one headline number. It measures conditions (what is happening to jobs, pay, prices, credit and spending), not how people say they feel or what they expect.</p></div></div>
+  </section>
+  <section class="method-sec" id="reading" data-label="Reading the number">
+    <div><span class="mono-label bracket">Reading the number</span><h2>Reading the number</h2></div>
+    <div><div class="reading-big"><div><div class="big tnum">100</div><p>= average conditions in 2018–2019.</p></div><div><div class="big tnum">10 points</div><p>= one standard deviation of the index over 2015–2019.</p></div><div><div class="big tnum">80</div><p>A reading of 80 means conditions are about two standard deviations worse than the 2018–2019 average.</p></div></div></div>
+  </section>
+  <section class="method-sec" id="dimensions" data-label="The five dimensions">
+    <div><span class="mono-label bracket">The five dimensions</span><h2>The five dimensions</h2></div>
+    <div><table class="dim-table"><caption class="sr-only">The five dimensions, their inputs and how each enters the index</caption><thead><tr><th scope="col">Dimension</th><th scope="col">What it captures</th><th scope="col">Inputs (FRED ID)</th><th scope="col">Form used</th><th scope="col">Direction</th></tr></thead><tbody><tr><th scope="row"><span class="swatch" style="--c:var(--c-LSI)"></span>Labor security (LSI)</th><td data-h="What it captures">Youth job availability and hiring</td><td data-h="Inputs (FRED ID)">Unemployment rate 16–19 (<code>LNS14000012</code>), 20–24 (<code>LNS14000036</code>), 25–29 (<code>LNS14000089</code>); participation rate 16–19 (<code>LNS11300012</code>), 20–24 (<code>LNS11300036</code>), 25–54 as proxy for 25–29 (<code>LNS11300060</code>); hires rate, leisure &amp; hospitality (<code>JTS7000HIR</code>) and retail (<code>JTS4400HIR</code>); job openings, leisure &amp; hospitality (<code>JTS7000JOL</code>) and retail (<code>JTS4400JOL</code>)</td><td data-h="Form used">Rates as levels; openings as 12-month % change; all as 3-month averages</td><td data-h="Direction">Unemployment ↓ good; others ↑ good</td></tr><tr><th scope="row"><span class="swatch" style="--c:var(--c-RIM)"></span>Real income (RIM)</th><td data-h="What it captures">Pay growth in youth-heavy industries after inflation</td><td data-h="Inputs (FRED ID)">Avg. hourly earnings, leisure &amp; hospitality (<code>CES7000000003</code>) and retail (<code>CES4200000003</code>), deflated by CPI (<code>CPIAUCSL</code>)</td><td data-h="Form used">12-month % change minus CPI inflation</td><td data-h="Direction">↑ good</td></tr><tr><th scope="row"><span class="swatch" style="--c:var(--c-PCI)"></span>Price calm (PCI)</th><td data-h="What it captures">Prices young consumers feel most</td><td data-h="Inputs (FRED ID)">Regular gasoline (<code>GASREGW</code>); used cars (<code>CUSR0000SETA02</code>); rent of primary residence (<code>CUSR0000SEHA</code>); 5-yr and 10-yr breakeven inflation (<code>T5YIE</code>, <code>T10YIE</code>)</td><td data-h="Form used">Prices as 12-month % change; breakevens as levels</td><td data-h="Direction">↓ good</td></tr><tr><th scope="row"><span class="swatch" style="--c:var(--c-HFT)"></span>Household finance (HFT)</th><td data-h="What it captures">Credit cost and stress</td><td data-h="Inputs (FRED ID)">Credit card APR (<code>TERMCBCCALLNS</code>); credit card delinquency rate (<code>DRCCLACBS</code>); personal saving rate (<code>PSAVERT</code>, half weight)</td><td data-h="Form used">Levels</td><td data-h="Direction">APR and delinquency ↓ good; saving ↑ good</td></tr><tr><th scope="row"><span class="swatch" style="--c:var(--c-SMI)"></span>Spending (SMI)</th><td data-h="What it captures">Momentum in youth-heavy categories</td><td data-h="Inputs (FRED ID)">Retail sales: clothing (<code>RSCCAS</code>), electronics (<code>RSEAS</code>), sporting goods &amp; hobby (<code>MRTSSM451USS</code>), nonstore/e-commerce (<code>MRTSSM454USN</code>), restaurants &amp; bars (<code>MRTSSM7225USN</code>)</td><td data-h="Form used">12-month % change, adjusted for CPI inflation</td><td data-h="Direction">↑ good</td></tr></tbody></table></div>
+  </section>
+  <section class="method-sec" id="built" data-label="How it’s built">
+    <div><span class="mono-label bracket">How it’s built</span><h2>How it’s built</h2></div>
+    <div><ol>
+<li><div><strong>Transform each series into the form that matches what it is.</strong> Bounded rates (unemployment, participation, hires, APR, delinquency, saving) enter as levels. Trending prices and wages enter as 12-month percent changes. Spending flows enter as inflation-adjusted 12-month changes, which also removes seasonality from the two retail series that aren't seasonally adjusted.</div></li>
+<li><div><strong>Smooth small-sample survey cells.</strong> Age-group household-survey series and industry-level JOLTS series use 3-month trailing averages.</div></li>
+<li><div><strong>Standardize robustly.</strong> Each input is converted to a z-score against its 2015–2019 median and median absolute deviation (×1.4826), then capped at ±3, then signed so that higher always means better conditions.</div></li>
+<li><div><strong>Blend age groups.</strong> Age-specific labor measures are combined with fixed population weights: 0.331 (16–19), 0.442 (20–24) and 0.227 (25–29).</div></li>
+<li><div><strong>Build dimensions.</strong> Each dimension is the (weighted) average of its inputs, re-standardized to mean 0 and standard deviation 1 over 2015–2019.</div></li>
+<li><div><strong>Combine.</strong> The headline is the equal-weighted average of the five dimensions, scaled so 100 = the 2018–2019 average and 10 points = one 2015–2019 standard deviation.</div></li>
+<li><div><strong>Attribute changes.</strong> Each dimension's contribution is its distance from its own 2018–2019 average × 10 ÷ (5 × the 2015–2019 standard deviation). The five contributions add up exactly to the index minus 100, with nothing left unexplained.</div></li>
+</ol></div>
+  </section>
+  <section class="method-sec" id="checks" data-label="Does it hold up?">
+    <div><span class="mono-label bracket">Checks</span><h2>Does it hold up?</h2></div>
+    <div><ul class="f-list">
+          <li><b>It can be rebuilt.</b> A separate program, written from the methodology page and the raw public data, lands within <span data-f="rep"></span> points of the published index on average. The largest gap is <span data-f="repmax"></span>.</li>
+          <li><b>No single dimension drives it.</b> Remove any one of the five and all <span data-f="n">16</span> months stay below 100. The closest reaches <span data-f="dropmax"></span>.</li>
+          <li><b>The weights matter less than you might expect.</b> Across 5,000 random weightings, <span data-f="rand"></span> keep every published month below 100.</li>
+        </ul>
+        <div class="pill-row" style="margin-top:22px"><a class="pill" href="scripts/rebuild.py">+ The program +</a><a class="pill" href="data/checks.json">+ The results +</a></div></div>
+  </section>
+  <section class="method-sec" id="forecast" data-label="Can it see ahead?" data-fc-block hidden>
+    <div><span class="mono-label bracket">Forecast test</span><h2>Can it see ahead?</h2></div>
+    <div><div class="body-copy">
+      <p><strong>Yes, six months out: it improves forecasts of youth unemployment.</strong> We replayed every month from January 2016 as a forecaster would have seen it, using only data published by the 20th of the following month (archived in ALFRED), and the index as it could have been computed then. Each test was written down before it was run, and every result is shown here.</p>
+      <ul class="f-list">
+        <li><b>Six months ahead,</b> forecasting the three-month average unemployment rate for ages 20–24, the index model's typical miss was <span data-fc="b6n"></span> smaller than assuming no change and <span data-fc="b6a"></span> smaller than the rate's own recent trend (Clark–West p = <span data-fc="p6n"></span> and <span data-fc="p6a"></span>).</li>
+        <li><b>Twelve months ahead,</b> it was <span data-fc="b12n"></span> and <span data-fc="b12a"></span> smaller (p = <span data-fc="p12n"></span> and <span data-fc="p12a"></span>). All four results hold after correcting for running four tests.</li>
+        <li><b>One and three months ahead,</b> forecasting the single-month rate, it was <span data-fc="n1"></span> and <span data-fc="n3"></span> smaller than no change (Clark–West p = <span data-fc="cn1"></span> and <span data-fc="cn3"></span>). The stricter Diebold–Mariano test does not confirm these short-range gains (p = <span data-fc="pn1"></span> and <span data-fc="pn3"></span>); a single month's rate carries about half a point of survey noise.</li>
+        <li><b>The limits.</b> These comparisons leave out the 2020 pandemic months, which no model foresaw; with them included, no model beat assuming no change. Since 2022, the twelve-month forecast has not beaten no change.</li>
+      </ul>
+      <h3>Experimental forecast</h3>
+      <p>Three-month average unemployment rate for ages 20–24, made with data seen on <span data-fc="seen"></span>. The range spans the middle 80% of the model's past misses. Checked in real time, ranges built this way held the actual value <span data-fc="cov6"></span> of the time six months ahead and <span data-fc="cov12"></span> twelve months ahead, so the true uncertainty is wider than shown. This is a research test of the index, not an official forecast.</p></div>
+      <div class="table-scroll"><table class="data-table fc-table" id="fc-live"><thead><tr><th scope="col">Average of the three months to</th><th scope="col">Index model</th><th scope="col">80% range</th><th scope="col">No change</th></tr></thead><tbody></tbody></table></div>
+      <div class="body-copy"><h3>The last twelve one-month forecasts</h3><p>What each model would have said one month ahead, against the first published rate for that month.</p></div>
+      <div class="table-scroll"><table class="data-table fc-table" id="fc-score"><thead><tr><th scope="col">Month</th><th scope="col">Actual</th><th scope="col">Index model</th><th scope="col">No change</th><th scope="col">Closer</th></tr></thead><tbody></tbody></table></div>
+      <div class="pill-row" style="margin-top:22px"><a class="pill" href="docs/forecast-protocol.md">+ The test plan +</a><a class="pill" href="scripts/backtest2.py">+ The program +</a><a class="pill" href="data/forecast2.json">+ The results +</a></div></div>
+  </section>
+  <section class="method-sec" id="cannot" data-label="What it can't tell you">
+    <div><span class="mono-label bracket">Limits</span><h2>What it can't tell you</h2></div>
+    <div><ul class="f-list">
+          <li><b>How people feel.</b> Over 12-month changes it has almost no relationship with the University of Michigan sentiment index (correlation <span data-f="sent"></span>).</li>
+          <li><b>Everything about young people alone.</b> Credit card rates, delinquencies and saving are reported for all ages.</li>
+          <li><b>How extreme card rates are.</b> They have sat at the method's limit since <span data-f="capsince"></span>. Without that limit the latest reading would be <span data-f="nocap"></span>.</li>
+        </ul></div>
+  </section>
+  <section class="method-sec" id="timing" data-label="Release timing and revisions">
+    <div><span class="mono-label bracket">Release timing and revisions</span><h2>Release timing and revisions</h2></div>
+    <div><div class="body-copy"><p>The index is published monthly. Inputs not yet released at publication are held at their latest published value, and that month is marked preliminary. Every published month can be revised as source agencies revise their data. Each release uses a dated vintage of all inputs, pulled from FRED in a single pull (current vintage: December 17, 2026).</p><p data-fc-block hidden>Since 2022, a month's first index reading, rebuilt from the data available at the time, has moved by <span data-fc="rev"></span> points on average (at most <span data-fc="revmax"></span>) once three more months of data were in. Treat a preliminary reading as a first estimate.</p></div></div>
+  </section>
+  <section class="method-sec" id="notes" data-label="Data notes">
+    <div><span class="mono-label bracket">Data notes</span><h2>Data notes</h2></div>
+    <div><ul><li><strong>October 2025:</strong> BLS did not collect household-survey or CPI data during the federal government shutdown. Those values are linearly interpolated between September and November 2025.</li><li><strong>Quarterly series:</strong> credit card APR and delinquency are published quarterly, and each reading is held until the next one.</li></ul></div>
+  </section>
+  <section class="method-sec" id="limitations" data-label="Known limitations">
+    <div><span class="mono-label bracket">Known limitations</span><h2>Known limitations</h2></div>
+    <div><ul>
+<li><strong>Household finance is at its floor.</strong> Card APRs (about 21%) and delinquency rates are far above 2015–2019 norms, so those inputs sit at the −3 cap. This dimension currently can't register further deterioration or modest improvement. A revised reference window is under review.</li>
+<li><strong>Not every input is youth-specific.</strong> Credit, price and spending inputs are economy-wide or category-level. Participation for 25–29 uses the 25–54 rate as a proxy. Delinquency data available by age covers 18–29, not 16–29.</li>
+<li><strong>The rent series is not new-lease rent.</strong> It measures rent of primary residence (all leases), which lags market rents.</li>
+<li><strong>Behavior in extreme episodes.</strong> In spring 2020, a jump in average hourly earnings (driven by low-wage job losses) and collapsing gasoline prices partly offset the labor-market collapse. The index understates how severe that period was. Readers should interpret 2020 readings with care.</li>
+<li><strong>Measured, not surveyed.</strong> The index contains no expectations data.</li>
+</ul></div>
+  </section>
+  <section class="method-sec" id="changelog" data-label="Changelog">
+    <div><span class="mono-label bracket">Changelog</span><h2>Changelog</h2></div>
+    <div><p class="changelog-ver">v2.0 · December 2026</p><div class="body-copy"><p>Transform layer rebuilt. Earlier versions applied month-over-month log changes to series that are already rates, which destroyed persistence (lag-1 autocorrelation 0.03). v2.0 uses levels for rates, 12-month changes for trending prices and wages, and inflation-adjusted 12-month changes for spending. Persistence is now 0.95. All inputs were re-pulled from a single FRED vintage. Dropped: the Indeed postings index (total postings, not entry-level, and no pre-2020 history) and the minimum-wage event dummy. First public release, with history backdated to August 2025.</p></div></div>
+  </section>
+  </div>
+</main>
+<footer class="site-footer" data-label="Footer">
+  <p class="manifesto fill-words">The ECCI-EC tracks the economic conditions young Americans (ages 16–29) face, using only public, non-survey data. It combines 25 monthly indicators into five dimensions and then into one headline number: what is happening to jobs, pay, prices, credit and spending.</p>
+  <div class="footer-cols">
+    <p class="footer-sources">ECCI-EC is an independent research index. Data: U.S. Bureau of Labor Statistics, U.S. Census Bureau, Federal Reserve Board, U.S. Energy Information Administration, Bureau of Economic Analysis, via FRED (Federal Reserve Bank of St. Louis). Series vintage: December 17, 2026.</p>
+    <nav class="footer-links" aria-label="Footer"><a href="index.html">Home</a><span class="sep">|</span><a href="index.html#findings">Findings</a><span class="sep">|</span><a href="releases.html">Releases</a><span class="sep">|</span><a href="methodology.html">Methodology</a><span class="sep">|</span><a href="data/ecci.json">Data (JSON)</a></nav>
+  </div>
+  <div class="footer-base">
+    <div>Emerging Consumer Confidence Index<br>ECCI-EC · Methodology v2.0</div>
+    <div class="r">100 = average conditions, 2018–2019<br>10 points = 1 SD of the index, 2015–2019</div>
+  </div>
+</footer>
+<script src="assets/app.js" defer></script>
+</body>
+</html>

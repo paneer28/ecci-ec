@@ -1,0 +1,531 @@
+{
+  "index_name": "Emerging Consumer Confidence Index (ECCI-EC)",
+  "base": "100 = 2018-2019 average; 10 points = 1 SD of 2015-2019",
+  "vintage": "2026-12-17",
+  "released": "2026-12-17",
+  "next_release": "January 2027",
+  "prior_month": {
+    "month": "2025-07",
+    "ecci": 77.4,
+    "shown": false
+  },
+  "dimensions": [
+    "LSI",
+    "RIM",
+    "PCI",
+    "HFT",
+    "SMI"
+  ],
+  "dimension_names": {
+    "LSI": "Labor security",
+    "RIM": "Real income",
+    "PCI": "Price calm",
+    "HFT": "Household finance",
+    "SMI": "Spending"
+  },
+  "dimension_blurbs": {
+    "LSI": "Youth job availability and hiring",
+    "RIM": "Pay growth in youth-heavy industries after inflation",
+    "PCI": "Prices young consumers feel most",
+    "HFT": "Credit cost and stress",
+    "SMI": "Momentum in youth-heavy categories"
+  },
+  "months": [
+    {
+      "month": "2025-08",
+      "label": "August 2025",
+      "ecci": 75.8,
+      "change": -1.6,
+      "sub": {
+        "LSI": -1.97,
+        "RIM": -1.23,
+        "PCI": -2.27,
+        "HFT": -3.94,
+        "SMI": 1.05
+      },
+      "contrib": {
+        "LSI": -10.7,
+        "RIM": -2.9,
+        "PCI": -5.5,
+        "HFT": -10.8,
+        "SMI": 5.7
+      },
+      "contrib_change": {
+        "LSI": -1.9,
+        "RIM": -0.4,
+        "PCI": -0.1,
+        "HFT": -0.2,
+        "SMI": 1.0
+      },
+      "preliminary": false,
+      "note": null,
+      "note_short": null,
+      "release_text": "The index fell 1.6 points to 75.8, from 77.4 in July. Labor security drove the decline: unemployment for 20- to 24-year-olds rose to 9.2% from 7.9%. Inflation-adjusted spending in youth-heavy categories grew 2.9% from a year earlier, partly offsetting it."
+    },
+    {
+      "month": "2025-09",
+      "label": "September 2025",
+      "ecci": 77.0,
+      "change": 1.2,
+      "sub": {
+        "LSI": -1.67,
+        "RIM": -1.21,
+        "PCI": -2.05,
+        "HFT": -3.99,
+        "SMI": 0.89
+      },
+      "contrib": {
+        "LSI": -9.6,
+        "RIM": -2.9,
+        "PCI": -4.7,
+        "HFT": -10.9,
+        "SMI": 5.1
+      },
+      "contrib_change": {
+        "LSI": 1.1,
+        "RIM": 0.1,
+        "PCI": 0.8,
+        "HFT": -0.2,
+        "SMI": -0.6
+      },
+      "preliminary": false,
+      "note": null,
+      "note_short": null,
+      "release_text": "The index rose 1.2 points to 77.0, from 75.8 in August. Labor security improved, with teen unemployment falling to 13.3%, and used-car price inflation eased to 5.0% from 5.9%."
+    },
+    {
+      "month": "2025-10",
+      "label": "October 2025",
+      "ecci": 79.5,
+      "change": 2.5,
+      "sub": {
+        "LSI": -1.35,
+        "RIM": -1.3,
+        "PCI": -1.54,
+        "HFT": -3.96,
+        "SMI": 0.82
+      },
+      "contrib": {
+        "LSI": -8.5,
+        "RIM": -3.2,
+        "PCI": -2.9,
+        "HFT": -10.8,
+        "SMI": 4.9
+      },
+      "contrib_change": {
+        "LSI": 1.1,
+        "RIM": -0.3,
+        "PCI": 1.8,
+        "HFT": 0.1,
+        "SMI": -0.2
+      },
+      "preliminary": false,
+      "note": "because of the federal government shutdown, BLS did not collect October 2025 household-survey or Consumer Price Index data. October values for youth unemployment, labor force participation, CPI and rent are interpolated between September and November 2025.",
+      "note_short": "BLS did not collect October 2025 household-survey or CPI data because of the federal government shutdown. Those inputs were interpolated between September and November 2025.",
+      "release_text": "The index rose 2.5 points to 79.5, from 77.0 in September. Price calm improved: gasoline averaged $3.06 a gallon, 2.5% below a year earlier, and rent inflation eased to 3.1%."
+    },
+    {
+      "month": "2025-11",
+      "label": "November 2025",
+      "ecci": 81.4,
+      "change": 1.9,
+      "sub": {
+        "LSI": -1.34,
+        "RIM": -0.87,
+        "PCI": -1.32,
+        "HFT": -3.96,
+        "SMI": 0.68
+      },
+      "contrib": {
+        "LSI": -8.4,
+        "RIM": -1.7,
+        "PCI": -2.1,
+        "HFT": -10.8,
+        "SMI": 4.4
+      },
+      "contrib_change": {
+        "LSI": 0.1,
+        "RIM": 1.5,
+        "PCI": 0.8,
+        "HFT": 0.0,
+        "SMI": -0.5
+      },
+      "preliminary": false,
+      "note": null,
+      "note_short": null,
+      "release_text": "The index rose 1.9 points to 81.4, from 79.5 in October. Real income improved as leisure and hospitality hourly earnings grew 3.6% over the year against 2.7% consumer price inflation. Used-car price inflation eased to 3.5%. Teen unemployment rose to 16.3%, the highest single-month reading since August 2025."
+    },
+    {
+      "month": "2025-12",
+      "label": "December 2025",
+      "ecci": 80.0,
+      "change": -1.3,
+      "sub": {
+        "LSI": -2.25,
+        "RIM": -0.65,
+        "PCI": -0.8,
+        "HFT": -3.92,
+        "SMI": 0.43
+      },
+      "contrib": {
+        "LSI": -11.7,
+        "RIM": -0.8,
+        "PCI": -0.2,
+        "HFT": -10.7,
+        "SMI": 3.5
+      },
+      "contrib_change": {
+        "LSI": -3.3,
+        "RIM": 0.8,
+        "PCI": 1.9,
+        "HFT": 0.2,
+        "SMI": -0.9
+      },
+      "preliminary": false,
+      "note": null,
+      "note_short": null,
+      "release_text": "The index fell 1.3 points to 80.0, from 81.4 in November. Labor security weakened: the retail hires rate fell to 3.5%, and teen (16–19) unemployment averaged 15.6% over October–December. Lower gasoline prices ($2.89 a gallon) partly offset the decline."
+    },
+    {
+      "month": "2026-01",
+      "label": "January 2026",
+      "ecci": 84.8,
+      "change": 4.7,
+      "sub": {
+        "LSI": -1.81,
+        "RIM": -0.52,
+        "PCI": -0.32,
+        "HFT": -3.52,
+        "SMI": 0.3
+      },
+      "contrib": {
+        "LSI": -10.1,
+        "RIM": -0.4,
+        "PCI": 1.5,
+        "HFT": -9.2,
+        "SMI": 3.0
+      },
+      "contrib_change": {
+        "LSI": 1.6,
+        "RIM": 0.4,
+        "PCI": 1.8,
+        "HFT": 1.4,
+        "SMI": -0.5
+      },
+      "preliminary": false,
+      "note": null,
+      "note_short": null,
+      "release_text": "The index rose 4.7 points to 84.8, from 80.0 in December. Prices calmed broadly: gasoline averaged $2.81 a gallon, 9.1% below a year earlier, and used-car prices fell 2.0% over the year. The personal saving rate rose to 5.6% from 5.0%, and unemployment for 20- to 24-year-olds fell to 7.0%."
+    },
+    {
+      "month": "2026-02",
+      "label": "February 2026",
+      "ecci": 88.2,
+      "change": 3.5,
+      "sub": {
+        "LSI": -1.96,
+        "RIM": -0.56,
+        "PCI": -0.18,
+        "HFT": -3.67,
+        "SMI": 1.47
+      },
+      "contrib": {
+        "LSI": -10.6,
+        "RIM": -0.5,
+        "PCI": 2.0,
+        "HFT": -9.8,
+        "SMI": 7.2
+      },
+      "contrib_change": {
+        "LSI": -0.5,
+        "RIM": -0.1,
+        "PCI": 0.5,
+        "HFT": -0.5,
+        "SMI": 4.2
+      },
+      "preliminary": false,
+      "note": null,
+      "note_short": null,
+      "release_text": "The index rose 3.5 points to 88.2, its highest reading since publication began in August 2025. Spending drove the gain: inflation-adjusted sales in youth-heavy categories grew 4.6% from a year earlier, up from 2.1% in January. Gasoline remained cheap at $2.91 a gallon, 7.1% below February 2025."
+    },
+    {
+      "month": "2026-03",
+      "label": "March 2026",
+      "ecci": 79.3,
+      "change": -9.0,
+      "sub": {
+        "LSI": -1.55,
+        "RIM": -1.97,
+        "PCI": -0.76,
+        "HFT": -3.76,
+        "SMI": 0.65
+      },
+      "contrib": {
+        "LSI": -9.2,
+        "RIM": -5.6,
+        "PCI": -0.1,
+        "HFT": -10.1,
+        "SMI": 4.2
+      },
+      "contrib_change": {
+        "LSI": 1.5,
+        "RIM": -5.1,
+        "PCI": -2.1,
+        "HFT": -0.3,
+        "SMI": -3.0
+      },
+      "preliminary": false,
+      "note": null,
+      "note_short": null,
+      "release_text": "The index fell 9.0 points to 79.3, from 88.2 in February, its largest one-month decline since publication began in August 2025. Gasoline jumped to $3.64 a gallon, 16.1% above a year earlier, and consumer price inflation rose to 3.2%, matching leisure and hospitality pay growth and erasing its real gains. Inflation-adjusted spending growth slowed to 2.6% from 4.6%."
+    },
+    {
+      "month": "2026-04",
+      "label": "April 2026",
+      "ecci": 75.3,
+      "change": -4.0,
+      "sub": {
+        "LSI": -1.76,
+        "RIM": -2.27,
+        "PCI": -1.07,
+        "HFT": -3.89,
+        "SMI": 0.5
+      },
+      "contrib": {
+        "LSI": -9.9,
+        "RIM": -6.7,
+        "PCI": -1.2,
+        "HFT": -10.6,
+        "SMI": 3.7
+      },
+      "contrib_change": {
+        "LSI": -0.8,
+        "RIM": -1.1,
+        "PCI": -1.1,
+        "HFT": -0.5,
+        "SMI": -0.5
+      },
+      "preliminary": false,
+      "note": null,
+      "note_short": null,
+      "release_text": "The index fell 4.0 points to 75.3, from 79.3 in March. Gasoline rose to $4.10 a gallon, 25.8% above a year earlier, and consumer price inflation reached 3.7%, ahead of hourly earnings growth in leisure and hospitality (3.6%) and retail (3.6%). The personal saving rate fell to 4.4% from 5.1%."
+    },
+    {
+      "month": "2026-05",
+      "label": "May 2026",
+      "ecci": 73.4,
+      "change": -1.9,
+      "sub": {
+        "LSI": -1.7,
+        "RIM": -2.42,
+        "PCI": -1.45,
+        "HFT": -3.94,
+        "SMI": 0.48
+      },
+      "contrib": {
+        "LSI": -9.7,
+        "RIM": -7.2,
+        "PCI": -2.5,
+        "HFT": -10.8,
+        "SMI": 3.6
+      },
+      "contrib_change": {
+        "LSI": 0.2,
+        "RIM": -0.5,
+        "PCI": -1.4,
+        "HFT": -0.2,
+        "SMI": -0.1
+      },
+      "preliminary": false,
+      "note": null,
+      "note_short": null,
+      "release_text": "The index fell 1.9 points to 73.4, its lowest reading since publication began in August 2025. Gasoline averaged $4.48 a gallon, 35.2% above May 2025, and consumer prices rose 4.1% over the year, outpacing hourly earnings growth in both leisure and hospitality (3.9%) and retail (3.5%)."
+    },
+    {
+      "month": "2026-06",
+      "label": "June 2026",
+      "ecci": 78.5,
+      "change": 5.1,
+      "sub": {
+        "LSI": -2.21,
+        "RIM": -1.57,
+        "PCI": -0.88,
+        "HFT": -3.99,
+        "SMI": 1.04
+      },
+      "contrib": {
+        "LSI": -11.6,
+        "RIM": -4.2,
+        "PCI": -0.5,
+        "HFT": -10.9,
+        "SMI": 5.7
+      },
+      "contrib_change": {
+        "LSI": -1.9,
+        "RIM": 3.1,
+        "PCI": 2.0,
+        "HFT": -0.2,
+        "SMI": 2.0
+      },
+      "preliminary": false,
+      "note": null,
+      "note_short": null,
+      "release_text": "The index rose 5.1 points to 78.5, from 73.4 in May. Real income recovered as inflation cooled to 3.4% while leisure and hospitality hourly earnings grew 4.0% over the year. Gasoline eased to $4.05 a gallon, and inflation-adjusted spending grew 4.3%. Labor security weakened: the leisure and hospitality hires rate fell to 5.1% and openings in the sector were 17% below a year earlier."
+    },
+    {
+      "month": "2026-07",
+      "label": "July 2026",
+      "ecci": 76.0,
+      "change": -2.5,
+      "sub": {
+        "LSI": -2.27,
+        "RIM": -1.9,
+        "PCI": -0.65,
+        "HFT": -3.82,
+        "SMI": 0.34
+      },
+      "contrib": {
+        "LSI": -11.8,
+        "RIM": -5.4,
+        "PCI": 0.3,
+        "HFT": -10.3,
+        "SMI": 3.1
+      },
+      "contrib_change": {
+        "LSI": -0.2,
+        "RIM": -1.2,
+        "PCI": 0.8,
+        "HFT": 0.6,
+        "SMI": -2.5
+      },
+      "preliminary": false,
+      "note": null,
+      "note_short": null,
+      "release_text": "The index fell 2.5 points to 76.0, from 78.5 in June. Spending momentum slowed, with inflation-adjusted growth in youth-heavy categories easing to 2.4% from 4.3%. Retail hourly earnings grew 3.0% over the year, below 3.3% consumer price inflation."
+    },
+    {
+      "month": "2026-08",
+      "label": "August 2026",
+      "ecci": 76.0,
+      "change": 0.0,
+      "sub": {
+        "LSI": -2.48,
+        "RIM": -1.99,
+        "PCI": -0.67,
+        "HFT": -3.96,
+        "SMI": 0.79
+      },
+      "contrib": {
+        "LSI": -12.5,
+        "RIM": -5.7,
+        "PCI": 0.2,
+        "HFT": -10.8,
+        "SMI": 4.8
+      },
+      "contrib_change": {
+        "LSI": -0.8,
+        "RIM": -0.3,
+        "PCI": -0.1,
+        "HFT": -0.5,
+        "SMI": 1.6
+      },
+      "preliminary": false,
+      "note": null,
+      "note_short": null,
+      "release_text": "The index was unchanged at 76.0. Labor security fell to its weakest reading since August 2025: job openings in leisure and hospitality were 24% below August 2025. Stronger spending (inflation-adjusted growth of 3.6% over the year) offset it. The personal saving rate slipped to 3.9%."
+    },
+    {
+      "month": "2026-09",
+      "label": "September 2026",
+      "ecci": 76.7,
+      "change": 0.7,
+      "sub": {
+        "LSI": -2.07,
+        "RIM": -2.34,
+        "PCI": -1.12,
+        "HFT": -3.96,
+        "SMI": 1.39
+      },
+      "contrib": {
+        "LSI": -11.1,
+        "RIM": -7.0,
+        "PCI": -1.4,
+        "HFT": -10.8,
+        "SMI": 6.9
+      },
+      "contrib_change": {
+        "LSI": 1.4,
+        "RIM": -1.3,
+        "PCI": -1.6,
+        "HFT": 0.0,
+        "SMI": 2.2
+      },
+      "preliminary": false,
+      "note": null,
+      "note_short": null,
+      "release_text": "The index edged up 0.7 points to 76.7. Inflation-adjusted spending in youth-heavy categories grew 4.7% from a year earlier, the strongest since August 2025, and the leisure and hospitality hires rate rebounded to 6.1%. Price pressure offset most of the gain: gasoline averaged $4.36, up 31.9% over the year, and consumer prices rose 3.6%."
+    },
+    {
+      "month": "2026-10",
+      "label": "October 2026",
+      "ecci": 75.2,
+      "change": -1.6,
+      "sub": {
+        "LSI": -2.12,
+        "RIM": -2.35,
+        "PCI": -0.88,
+        "HFT": -3.96,
+        "SMI": 0.75
+      },
+      "contrib": {
+        "LSI": -11.2,
+        "RIM": -7.0,
+        "PCI": -0.5,
+        "HFT": -10.8,
+        "SMI": 4.6
+      },
+      "contrib_change": {
+        "LSI": -0.1,
+        "RIM": 0.0,
+        "PCI": 0.9,
+        "HFT": 0.0,
+        "SMI": -2.3
+      },
+      "preliminary": false,
+      "note": null,
+      "note_short": null,
+      "release_text": "The index fell 1.6 points to 75.2, from 76.7 in September. Spending momentum cooled: inflation-adjusted sales in youth-heavy categories grew 3.4% from a year earlier, down from 4.7%. Gasoline stayed high at $4.31 a gallon, 34.3% above October 2025, and consumer prices rose 3.9% over the year."
+    },
+    {
+      "month": "2026-11",
+      "label": "November 2026",
+      "ecci": 79.2,
+      "change": 4.1,
+      "sub": {
+        "LSI": -1.97,
+        "RIM": -2.65,
+        "PCI": 0.0,
+        "HFT": -3.96,
+        "SMI": 1.18
+      },
+      "contrib": {
+        "LSI": -10.7,
+        "RIM": -8.1,
+        "PCI": 2.6,
+        "HFT": -10.8,
+        "SMI": 6.1
+      },
+      "contrib_change": {
+        "LSI": 0.5,
+        "RIM": -1.1,
+        "PCI": 3.1,
+        "HFT": 0.0,
+        "SMI": 1.5
+      },
+      "preliminary": true,
+      "note": null,
+      "note_short": null,
+      "release_text": "The ECCI-EC rose 4.1 points to 79.2 in November, from 75.2 in October. Price calm drove the gain: regular gasoline averaged $3.82 a gallon, down from $4.31 in October, and the 5-year breakeven inflation rate fell to 2.24%, its lowest since August 2025. Used-car prices were 5.0% below a year earlier. Real income weighed on the index: retail hourly earnings grew 2.4% over the year, against 3.7% consumer price inflation. Preliminary: 10 of 25 inputs had not been released by December 17 (JOLTS hires and openings, credit card APR and delinquency, the personal saving rate, and three retail sales categories). They are held at their last published values and will be replaced next month."
+    }
+  ]
+}

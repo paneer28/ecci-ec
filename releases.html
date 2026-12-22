@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Releases · ECCI-EC</title>
+<meta name="description" content="Every monthly release of the Emerging Consumer Confidence Index (ECCI-EC), newest first.">
+<meta name="color-scheme" content="dark light">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='6' fill='%233f5a2a'/%3E%3Ctext x='20' y='27' text-anchor='middle' font-family='Georgia' font-size='19' fill='%23dcb65c'%3EEC%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..600&family=Geist+Mono:wght@400;500;700&family=Instrument+Serif:ital@0;1&family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..500&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<script>(function(){var h=new Date().getHours(),t=h<5||h>=20?'dark':h>=8&&h<15?'light':'noon';try{var c=localStorage.getItem('ecci-theme-choice');if(c==='light'||c==='dark'||c==='noon')t=c;}catch(e){}document.documentElement.dataset.theme=t;})();</script>
+</head>
+<body data-page="releases">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="site-header__top">
+    <a class="logo" href="index.html" aria-label="ECCI-EC home">ECCI-EC</a>
+    <nav class="nav" aria-label="Primary"><a href="index.html#findings">Findings</a><span class="sep" aria-hidden="true">·</span><a href="releases.html" aria-current="page">Releases</a><span class="sep" aria-hidden="true">·</span><a href="methodology.html">Methodology</a></nav>
+  </div>
+  <div class="site-header__sub">
+    <span class="mono-label bracket" id="section-label">Archive</span>
+    <div class="theme-picker" role="group" aria-label="Theme">
+      <button type="button" data-theme-opt="light" aria-label="Morning theme" style="--in-delay:0ms;--out-delay:120ms"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.2v3M12 18.8v3M2.2 12h3M18.8 12h3M5.1 5.1l2.1 2.1M16.8 16.8l2.1 2.1M5.1 18.9l2.1-2.1M16.8 7.2l2.1-2.1"/></svg></button>
+      <button type="button" data-theme-opt="noon" aria-label="Noon theme" style="--in-delay:60ms;--out-delay:60ms"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7.4" fill="currentColor" stroke="currentColor" stroke-width="1"/></svg></button>
+      <button type="button" data-theme-opt="dark" aria-label="Night theme" style="--in-delay:120ms;--out-delay:0ms"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1" aria-hidden="true"><path d="M15.2 2.8a9.4 9.4 0 1 0 6 13.4A8 8 0 0 1 15.2 2.8Z"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="page">
+  <div class="page-hero">
+    <span class="mono-label bracket" id="rel-count">Releases</span>
+    <h1 class="display-xl fill-words">Releases:</h1>
+    <p class="intro">Every monthly release of the Emerging Consumer Confidence Index, newest first. Each shows the release text, the five dimensions' contributions in index points, and the change in each contribution from the prior month. A reading of 100 equals average conditions in 2018–2019; 10 points is one standard deviation of the index over 2015–2019.</p>
+  </div>
+    <div class="chart-block" id="charts" data-label="The index">
+      <div class="chart-block__head">
+        <div><h3 class="chart-title">The index since August 2025</h3></div>
+        <p class="chart-sub">Monthly ECCI-EC readings. The dashed line marks 100, average conditions in 2018–2019. The final segment is dashed because November 2026 is preliminary. Select a point to jump to that release.</p>
+      </div>
+      <div class="chart-wrap" id="chart-line"></div>
+    </div>
+  <nav class="jump" aria-label="Jump to a month">
+    <span class="mono-label bracket">Jump to a month</span>
+    <ol id="jump"></ol>
+  </nav>
+  <div id="release-list" style="margin-top:8px"></div>
+    <div class="chart-block" data-label="What moved the index">
+      <div class="chart-block__head">
+        <div><h3 class="chart-title">What moved the index</h3></div>
+        <p class="chart-sub">Each bar splits one month's reading into the five dimensions' contributions, in index points relative to 100. The short ink mark shows the index minus 100.</p>
+      </div>
+      <ul class="legend" aria-label="Legend">
+        <li><span class="swatch" style="--c:var(--c-LSI)"></span>Labor security</li>
+        <li><span class="swatch" style="--c:var(--c-RIM)"></span>Real income</li>
+        <li><span class="swatch" style="--c:var(--c-PCI)"></span>Price calm</li>
+        <li><span class="swatch" style="--c:var(--c-HFT)"></span>Household finance</li>
+        <li><span class="swatch" style="--c:var(--c-SMI)"></span>Spending</li>
+      </ul>
+      <div class="chart-wrap" id="chart-bars"></div>
+      <p class="chart-caption">Bars show how far each dimension pulls the index above or below 100. The five bars add up to the index minus 100.</p>
+    </div>
+    <div class="chart-block" id="table" data-label="Monthly readings">
+      <div class="chart-block__head">
+        <div><h3 class="chart-title">Monthly readings</h3></div>
+        <div>
+          <p class="chart-sub" style="margin-bottom:14px">Dimension columns are standardized readings: standard deviations from their 2015–2019 average. Each month links to its release.</p>
+          <div class="heat-key" aria-hidden="true"><span>Worse</span><span class="ramp"></span><span>Better</span></div>
+        </div>
+      </div>
+      <div id="readings"></div>
+    </div>
+  <p id="load-error" class="section small-copy" hidden>The index data (data/ecci.json) could not be loaded. Serve this folder from a web server rather than opening the file directly; see the README.</p>
+</main>
+<footer class="site-footer" data-label="Footer">
+  <p class="manifesto fill-words">The ECCI-EC tracks the economic conditions young Americans (ages 16–29) face, using only public, non-survey data. It combines 25 monthly indicators into five dimensions and then into one headline number: what is happening to jobs, pay, prices, credit and spending.</p>
+  <div class="footer-cols">
+    <p class="footer-sources">ECCI-EC is an independent research index. Data: U.S. Bureau of Labor Statistics, U.S. Census Bureau, Federal Reserve Board, U.S. Energy Information Administration, Bureau of Economic Analysis, via FRED (Federal Reserve Bank of St. Louis). Series vintage: December 17, 2026.</p>
+    <nav class="footer-links" aria-label="Footer"><a href="index.html">Home</a><span class="sep">|</span><a href="index.html#findings">Findings</a><span class="sep">|</span><a href="releases.html">Releases</a><span class="sep">|</span><a href="methodology.html">Methodology</a><span class="sep">|</span><a href="data/ecci.json">Data (JSON)</a></nav>
+  </div>
+  <div class="footer-base">
+    <div>Emerging Consumer Confidence Index<br>ECCI-EC · Methodology v2.0</div>
+    <div class="r">100 = average conditions, 2018–2019<br>10 points = 1 SD of the index, 2015–2019</div>
+  </div>
+</footer>
+<script src="assets/app.js" defer></script>
+</body>
+</html>
