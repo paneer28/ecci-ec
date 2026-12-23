@@ -27,6 +27,8 @@
   const SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   const parts = id => { const [y, m] = id.split('-').map(Number); return { y, m }; };
   const shortLabel = id => { const { y, m } = parts(id); return `${SHORT[m - 1]} ${y}`; };
+  /* phones have far less graphics memory: iPhone Safari closed the page ("A problem repeatedly occurred") once the whole shelf was drawn */
+  const PHONE = matchMedia('(hover: none) and (pointer: coarse)').matches;
   const longDate = iso => { const [y, m, d] = iso.split('-').map(Number); return `${MONTHS[m - 1]} ${d}, ${y}`; };
   /* only the newest month was actually released on D.released; the earlier months were calculated back from that day's data */
   const relLine = (D, m) => m === D.months[D.months.length - 1] ? `Released ${longDate(D.released)}` : `Back-calculated ${longDate(D.released)} from data as of that day`;
@@ -1154,6 +1156,7 @@
         const d = B[j].d, z = 85 * s._lift * (1 - o[j]), off_ = off[j] - drift + mx * 8 * (1 - o[j]), at_ = off_ * (1 - 0.5 * z / P), left = geo.vw / 2 + at_ - d / 2;
         s.style.transform = `translate3d(${left.toFixed(2)}px,0,${z.toFixed(2)}px)`;
         s._x = geo.vw / 2 + at_; s._z = z; s._dx = 0;
+        if (PHONE) { const out = left + d < -geo.vw * 0.5 || left > geo.vw * 1.5; if (s._out !== out) { s._out = out; s.style.visibility = out ? 'hidden' : ''; } }   // off-screen books cost memory too
         if (s._o === o[j] && !o[j] && open >= 1) return;
         s._o = o[j];
         // while landing, the lone book's spine faces the eye rather than the wall: neither side shows, so it narrows once and then only widens
@@ -1227,7 +1230,7 @@
         s.style.setProperty('--sh', h + 'px');
         s.style.setProperty('--bw', w + 'px');
         s.dataset.w = w; s.dataset.d = d; s._o = -1; s.style.setProperty('--slot-w', d + 'px');
-        s.dataset.h = h; s.insertBefore(makeBook(months, i, { w, h, d }), s.children[0]);
+        s.dataset.h = h; s.insertBefore(makeBook(months, i, { w, h, d }, PHONE ? { lite: true } : {}), s.children[0]);   // phones: no inside faces on the shelf
       });
       layoutShelf();
       $('#panels').style.setProperty('--pH', geo.pH + 'px');
@@ -1448,7 +1451,7 @@
         });
         shelf.style.opacity = '';
         shelf.style.pointerEvents = ready ? 'auto' : 'none';
-        shelf.style.visibility = p > nF - 2.2 && (landing || rowA.up) ? 'visible' : 'hidden';   // painted one step early, parked below the fold (reduced motion: only once it is there)
+        shelf.style.visibility = p > nF - (PHONE ? 1.3 : 2.2) && (landing || rowA.up) ? 'visible' : 'hidden';   // painted one step early, parked below the fold (reduced motion: only once it is there)
         if (shelf.inert === ready) shelf.inert = !ready;
         shelfFloor.style.opacity = asm.toFixed(3);
         if (ready) { const fb = $('.book', slots[selected]); if (fb) lightBook(fb, -my * 4, mx * 10, 0); }

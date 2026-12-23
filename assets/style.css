@@ -517,6 +517,7 @@ main { display: block; }
 .slot .shade { transition: none; }
 .shelf.is-settling .face-pills { opacity: 0 !important; pointer-events: none !important; transition: none; }
 .slot .book, .slot .b-front { will-change: transform; }   /* keep textures; don't repaint them as the book turns */
+@media (hover: none) and (pointer: coarse) { .slot, .slot .book, .slot .b-front { will-change: auto; } }   /* phones: fewer layers kept in graphics memory */
 .slot-btn:focus-visible { outline: none; }
 .slot:not(.is-face):has(.slot-btn:focus-visible) .b-spine { outline: 2px solid var(--ink); outline-offset: 3px; }
 .slot.is-face:has(.slot-btn:focus-visible) .b-cover-out { outline: 2px solid var(--ink); outline-offset: 5px; }
