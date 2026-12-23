@@ -471,7 +471,20 @@
       }
       pts.push([sx, sy]);
     }
-    el.style.clipPath = `polygon(${hull(pts).map(q => `${q[0].toFixed(1)}px ${q[1].toFixed(1)}px`).join(',')})`;
+    /* drawn into a small half-resolution canvas around the shadow, blurred by the canvas itself.
+       (A CSS blur over a clipped full-screen layer is re-rendered every frame by Safari and made it lag.) */
+    const hp = hull(pts); let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+    for (const q of hp) { if (q[0] < x0) x0 = q[0]; if (q[0] > x1) x1 = q[0]; if (q[1] < y0) y0 = q[1]; if (q[1] > y1) y1 = q[1]; }
+    const blur = el._blur || 9, K = 0.5, PAD = Math.ceil(blur * 3) + 2, Q = 64;
+    const bx = Math.floor(x0) - PAD, by = Math.floor(y0) - PAD, bw = Math.ceil((x1 - bx + PAD) / Q) * Q, bh = Math.ceil((y1 - by + PAD) / Q) * Q;
+    if (el._w !== bw || el._h !== bh) { el._w = bw; el._h = bh; el.width = bw * K; el.height = bh * K; el.style.width = bw + 'px'; el.style.height = bh + 'px'; el._key = ''; }
+    el.style.transform = `translate3d(${bx}px,${by}px,0)`;
+    const key = blur + hp.map(q => `${(q[0] - bx).toFixed(1)},${(q[1] - by).toFixed(1)}`).join(' ');
+    if (key === el._key) return; el._key = key;
+    const c = el._c || (el._c = el.getContext('2d')), off = el.width + 64;
+    c.clearRect(0, 0, el.width, el.height);
+    c.shadowColor = '#0a0b0a'; c.shadowBlur = 2 * blur * K; c.shadowOffsetX = off; c.shadowOffsetY = 0; c.fillStyle = '#0a0b0a';
+    c.beginPath(); hp.forEach((q, i) => { const x = (q[0] - bx) * K - off, y = (q[1] - by) * K; i ? c.lineTo(x, y) : c.moveTo(x, y); }); c.closePath(); c.fill();
   }
   let geo0 = { bw: 0, bh: 0 };
   // critically damped spring (Unity-style SmoothDamp), as Stripe uses for scroll follow
@@ -997,7 +1010,7 @@
       wrap.tabIndex = 0;
       wrap.setAttribute('role', 'button');
       wrap.setAttribute('aria-label', `Open the ${m.label} release: ECCI-EC ${fmt.idx(m.ecci)}${m.preliminary ? ', preliminary' : ''}`);
-      const shadow = document.createElement('div'); shadow.className = 'hero-shadow'; shadow.innerHTML = '<i></i>';
+      const shadow = document.createElement('div'); shadow.className = 'hero-shadow'; shadow.innerHTML = '<canvas></canvas>';
       shadowHost.appendChild(shadow);
       heroHost.appendChild(wrap);
       const go = () => openDesk(f.i, 'details');
@@ -1153,7 +1166,9 @@
       const key = [lx.toFixed(4), ly.toFixed(4), W, H, rowY.toFixed(1), ...slots.map(s => `${(s._x + s._dx).toFixed(1)},${s._z.toFixed(1)},${(s._o || 0).toFixed(3)},${s._rise || 0},${s._away ? 0 : (s._sh ?? 1).toFixed(2)}`)].join('|');
       if (key === wallKey) return; wallKey = key;
       if (wall.width !== W || wall.height !== H) { wall.width = W; wall.height = H; }
-      wctx.clearRect(0, 0, W, H); wctx.fillStyle = '#0a0b0a'; const all = new Path2D();
+      wctx.setTransform(1, 0, 0, 1, 0, 0); wctx.clearRect(0, 0, W, H); wctx.fillStyle = wctx.shadowColor = "#0a0b0a"; const all = new Path2D();
+      /* the canvas blurs it (shapes drawn off to the left, their blurred shadow lands in place): a CSS blur here made Safari lag */
+      const off = W + 64; wctx.shadowBlur = 4.5 * 2 * K; wctx.shadowOffsetX = off; wctx.shadowOffsetY = 0; wctx.setTransform(1, 0, 0, 1, -off, 0);
       slots.forEach(s => {
         const a = s._away ? 0 : s._sh ?? 1; if (a < 0.004) return;
         const t = (s._yaw ?? 90) * Math.PI / 180, c = Math.cos(t), n = Math.sin(t), w = s.dataset.w / 2, h = s.dataset.h / 2, d = s.dataset.d / 2, X = s._x + s._dx, Y = foot - h + (s._rise || 0) + rowY, pts = [];
@@ -1408,8 +1423,8 @@
         hb.wrap.style.transform = `translate3d(${tx.toFixed(2)}px,${ty.toFixed(2)}px,${tz.toFixed(2)}px) ${m3css(M)} scale3d(${sc.toFixed(5)},${sc.toFixed(5)},${sc.toFixed(5)})`;
         hb.wrap.style.opacity = '';
         const bk = hb.wrap.firstElementChild; if (bk) lightBookM(bk, M);
+        if (k === nF - 1) hb.shadow.firstElementChild._blur = +(isLanding ? lerp(9, 4.5, smooth01(seat)) : 9).toFixed(2);   // sharpens as it nears the wall
         hb.M = M; castShadow(hb.shadow.firstElementChild, M, W / 2 + tx, ty + geo.bh / 2, sc, parseFloat(bk.style.getPropertyValue('--bd')) || hb.d0, 0, isLanding && target ? { z: tz, ex: W / 2, ey: target.cy, e: smooth01(seat) } : null);
-        if (k === nF - 1) { const bl = `blur(${(isLanding ? lerp(9, 4.5, smooth01(seat)) : 9).toFixed(1)}px)`; if (hb.blur !== bl) hb.shadow.style.filter = hb.blur = bl; }
       });
 
       if (!(past && lastY === scrollY && lastP === p)) {
@@ -1537,7 +1552,7 @@
     const deskEl = document.createElement('div');
     deskEl.className = 'desk'; deskEl.hidden = true;
     deskEl.innerHTML = `<div class="desk__panel"><img alt="" draggable="false"><div class="panel desk__cap" aria-hidden="true"></div></div>
-      <div class="desk__books hero-books"><div class="hero-shadow"><i></i></div><div class="hero-book"></div></div><canvas class="desk__paper" aria-hidden="true"></canvas>
+      <div class="desk__books hero-books"><div class="hero-shadow"><canvas></canvas></div><div class="hero-book"></div></div><canvas class="desk__paper" aria-hidden="true"></canvas>
       <div class="desk__pager"><button type="button" data-pg="-1" aria-label="Previous pages">[ ← ]</button><span class="desk__count"></span><button type="button" data-pg="1" aria-label="Next pages">[ → ]</button><button type="button" data-shut aria-label="Close book">[ X ]</button></div>
       <div class="sr-only desk__sr" aria-live="polite"></div>
       <aside class="desk__col" role="dialog" aria-modal="false" tabindex="-1"></aside>`;
