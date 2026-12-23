@@ -34,7 +34,7 @@
 body { transition: --bg .5s ease-out, --ink .5s ease-out; }   /* the page's colour change */
 :root, body, .shelf, .hero-books, .hero-shadows {
   --ink-2: color-mix(in srgb, var(--ink) 74%, transparent);
-  --ink-3: color-mix(in srgb, var(--ink) 46%, transparent);
+  --ink-3: color-mix(in srgb, var(--ink) 62%, transparent);
   --ink-4: color-mix(in srgb, var(--ink) 16%, transparent);
 }
 :root {
@@ -110,7 +110,7 @@ button { font: inherit; color: inherit; }
 
 :focus { outline: none; }
 :focus-visible {
-  outline: 1px solid var(--ink);
+  outline: 2px solid var(--ink);
   outline-offset: 2px;
   border-radius: 2px;
 }
@@ -248,10 +248,13 @@ button { font: inherit; color: inherit; }
   max-width: 0; overflow: hidden; opacity: 0; pointer-events: none;
   transition: opacity .2s ease var(--out-delay, 0ms), max-width 0s linear calc(var(--out-delay, 0ms) + .2s);
 }
-.theme-picker:hover button, .theme-picker:has(:focus-visible) button {
+/* touch has no hover: the first tap opens the picker (.is-open), the second picks */
+.theme-picker.is-open button, .theme-picker:has(:focus-visible) button { max-width: 28px; opacity: 1; pointer-events: auto; transition: opacity .2s ease var(--in-delay, 0ms); }
+@media (hover: none) { .theme-picker button { width: 40px; height: 40px; max-width: 40px; } .theme-picker.is-open button { max-width: 40px; } }
+@media (hover: hover) { .theme-picker:hover button {
   max-width: 28px; opacity: 1; pointer-events: auto;
   transition: opacity .2s ease var(--in-delay, 0ms);
-}
+} }
 .theme-picker button:hover { opacity: .7; }
 .theme-picker [data-theme-opt="noon"] circle { fill: var(--book, currentColor); transition: fill .5s ease-out; }
 .theme-picker svg { width: 17px; height: 17px; overflow: visible; }
@@ -540,6 +543,11 @@ main { display: block; }
   transform-style: preserve-3d;
 }
 .b-face { position: absolute; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+/* Safari does not pass a face's hidden back on to its own layers (shade, lamp, sheen, glint, title page text),
+   so a turned-away face still painted them as see-through shapes across the spines. Every part of a book is one-sided. */
+/* Only the flat leaf layers: on a container that keeps 3D (.b-front, .b-cover-in) this makes Safari flatten the book. */
+.book .shade, .book .lamp, .book .lamp::before, .book .lamp::after, .book .sheen, .book .b-glint, .book .b-glint > span,
+.book .b-cover-out::after, .book .b-titlepage > * { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
 .shade, .sheen { position: absolute; inset: 0; pointer-events: none; border-radius: inherit; }
 .shade { background: #08070a; transition: opacity .7s var(--ease-out); }
 /* the room's light: a warm lamp at night, cool sky at noon. It comes up more slowly than the page fades, and keeps going while you scroll */
@@ -917,6 +925,7 @@ main { display: block; }
   scroll-margin-top: calc(var(--header-h) + 8px);
 }
 .method-sec > * { min-width: 0; }   /* a wide table scrolls inside its box instead of widening the page */
+.cite-line { padding: 14px 16px; border: 1px solid var(--ink-4); border-radius: 6px; font-size: 15px; overflow-wrap: anywhere; user-select: all; }
 .method-sec h2 { font: 400 30px/1.1 var(--f-sans); letter-spacing: -.02em; margin: 10px 0 0; }
 .method-sec .body-copy { font-size: 17px; }
 .method-sec ul, .method-sec ol { padding-left: 0; list-style: none; margin: 0; max-width: 70ch; }
@@ -978,7 +987,7 @@ main { display: block; }
   .mq-item sup { font-size: 9px; margin-top: 5px; }
   .panel__caption { left: 14px; right: 14px; top: 14px; max-width: none; }
   .panel__caption h1, .panel__caption p.headline { font-size: 16px; }
-  .panel__caption .scale-note { display: none; }
+  .panel__caption .scale-note { font-size: 9.5px; margin-top: 3px; }   /* phones need to be told who the index is about too */
   .panel::after { background: radial-gradient(120% 90% at 50% 55%, transparent 55%, rgba(0,0,0,.28) 100%), linear-gradient(180deg, rgba(0,0,0,.66) 0%, rgba(0,0,0,.25) 34%, transparent 52%); }
 
   .release { grid-template-columns: 1fr; }
@@ -999,6 +1008,9 @@ main { display: block; }
   .bottom-bar .hide-sm { display: none; }
   .face-pills { flex-direction: column; }
 }
+/* short screens: the book needs the room. Small phones drop the scale note; landscape phones also drop the dates and the credit, which ran into each other */
+@media (max-width: 720px) and (max-height: 700px) { .panel__caption .scale-note { display: none; } }
+@media (max-height: 500px) and (orientation: landscape) { .panel__caption .scale-note, .panel__caption .released, .panel__credit { display: none; } }
 @media (max-width: 400px) {
   .nav { gap: 0; }
   .nav .sep { padding: 0 2px; }
@@ -1048,13 +1060,16 @@ main { display: block; }
 .hero-shadow { clip-path: inset(0 0 var(--bar-h) 0); }
 
 .desk { position: fixed; inset: 0; z-index: 91; }
+/* while a release is open, the site's own links stay usable above it (the open panel used to swallow those clicks) */
+body:has(.desk.is-details) .site-header { z-index: 92; }
+body:has(.desk.is-details) .site-header::before { height: var(--header-h); -webkit-mask-image: none; mask-image: none; }
 .desk[hidden] { pointer-events: none; }                     /* laid out and waiting, never shown */
 .desk[hidden], .desk[hidden] * { visibility: hidden !important; }
 .desk[hidden] .desk__paper { visibility: visible !important; opacity: 0; }   /* its layer stays warm, so opening never waits for it */
 .desk__tint { position: fixed; inset: 0; z-index: -1; opacity: 0; pointer-events: none; will-change: opacity; }
 .is-tinted, .desk__col, .desk__pager {
   color: var(--ink);
-  --ink-2: color-mix(in srgb, var(--ink) 78%, transparent); --ink-3: color-mix(in srgb, var(--ink) 46%, transparent); --ink-4: color-mix(in srgb, var(--ink) 16%, transparent); --ink-5: color-mix(in srgb, var(--ink) 7%, transparent);
+  --ink-2: color-mix(in srgb, var(--ink) 78%, transparent); --ink-3: color-mix(in srgb, var(--ink) 62%, transparent); --ink-4: color-mix(in srgb, var(--ink) 16%, transparent); --ink-5: color-mix(in srgb, var(--ink) 7%, transparent);
   --rule: color-mix(in srgb, var(--ink) 92%, transparent); --rule-soft: color-mix(in srgb, var(--ink) 30%, transparent); --bg-2: color-mix(in srgb, var(--ink) 4%, var(--bg)); --bg-3: color-mix(in srgb, var(--ink) 8%, var(--bg));
 }
 html.desk-on .site-header::before { opacity: 0; } html.desk-on .bottom-bar { background: transparent; }
@@ -1117,7 +1132,7 @@ html.desk-on #main > section, html.desk-on .site-footer { opacity: 0; }
 .is-read .desk__books, .is-read { cursor: pointer; } .is-read { touch-action: none; user-select: none; -webkit-user-select: none; }
 .desk__pager {
   color: var(--ink);
-  --ink-2: color-mix(in srgb, var(--ink) 78%, transparent); --ink-3: color-mix(in srgb, var(--ink) 46%, transparent); --ink-4: color-mix(in srgb, var(--ink) 16%, transparent); --ink-5: color-mix(in srgb, var(--ink) 7%, transparent);
+  --ink-2: color-mix(in srgb, var(--ink) 78%, transparent); --ink-3: color-mix(in srgb, var(--ink) 62%, transparent); --ink-4: color-mix(in srgb, var(--ink) 16%, transparent); --ink-5: color-mix(in srgb, var(--ink) 7%, transparent);
   --rule: color-mix(in srgb, var(--ink) 92%, transparent); --rule-soft: color-mix(in srgb, var(--ink) 30%, transparent); --bg-2: color-mix(in srgb, var(--ink) 4%, var(--bg)); --bg-3: color-mix(in srgb, var(--ink) 8%, var(--bg));
 }
 html.desk-on .site-header::before { opacity: 0; } html.desk-on .bottom-bar { background: transparent; }

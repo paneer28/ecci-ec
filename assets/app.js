@@ -28,6 +28,8 @@
   const parts = id => { const [y, m] = id.split('-').map(Number); return { y, m }; };
   const shortLabel = id => { const { y, m } = parts(id); return `${SHORT[m - 1]} ${y}`; };
   const longDate = iso => { const [y, m, d] = iso.split('-').map(Number); return `${MONTHS[m - 1]} ${d}, ${y}`; };
+  /* only the newest month was actually released on D.released; the earlier months were calculated back from that day's data */
+  const relLine = (D, m) => m === D.months[D.months.length - 1] ? `Released ${longDate(D.released)}` : `Back-calculated ${longDate(D.released)} from data as of that day`;
 
   function rng(seed) { // mulberry32
     let a = seed >>> 0;
@@ -45,7 +47,14 @@
       const t = document.documentElement.dataset.theme || 'dark';
       opts.forEach(o => o.setAttribute('aria-pressed', o.dataset.themeOpt === t ? 'true' : 'false'));
     };
+    const picker = opts[0].closest('.theme-picker');
+    // touch: a tap on the closed picker only opens it (the options slid under the finger and picked the wrong one)
+    let opening = false;
+    picker.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse' && !picker.classList.contains('is-open')) { opening = true; picker.classList.add('is-open'); } });
+    picker.addEventListener('click', e => { if (opening) { opening = false; e.stopPropagation(); e.preventDefault(); } }, true);
+    document.addEventListener('pointerdown', e => { if (!picker.contains(e.target)) picker.classList.remove('is-open'); });
     opts.forEach(o => o.addEventListener('click', () => {
+      picker.classList.remove('is-open');
       const t = o.dataset.themeOpt;
       document.documentElement.dataset.theme = t; wearTint();
       try { localStorage.setItem('ecci-theme-choice', t); } catch (e) { /* private mode */ }
@@ -565,7 +574,7 @@
         if(vK<2.5){ float w=fwidth(vU.y); float l=.5+.5*sin(vU.y*2.6); float fade=1.-smoothstep(.5,1.6,w); vec3 c=vec3(.905,.875,.805)*(1.-.17*l*fade)*(.62+.5*d)*(1.-.22*sh); c*=mix(.78,1.,smoothstep(0.,6.,vU.y)); o=vec4(c,1.); return; }
         vec2 u=vU, m=vec2(1.-vU.x,vU.y); vec3 t,r; if(vK<3.5){ t=texture(uT0,u).rgb; r=texture(uT1,m).rgb; } else if(front){ t=texture(uT0,u).rgb; r=texture(uT1,m).rgb; } else { t=texture(uT1,m).rgb; r=texture(uT0,u).rgb; }
         float g=vK<3.5&&uSelf<0.?1.-vU.x:vU.x;
-        t*=mix(vec3(1.),r/vec3(.937,.91,.848),.018+.15*b);
+        t*=mix(vec3(1.),r/vec3(.937,.91,.848),.006+.05*b);
         float lit=.40+.86*d*(1.-.6*sh)+.34*b; float ao=mix(.66,1.,smoothstep(0.,.085,g)); t*=min(lit,1.06)*ao; t+=(h(floor(vU*900.))-.5)*.012; o=vec4(t*mix(vec3(.97,.95,.94),vec3(1.),clamp(lit,0.,1.)),1.); }`);
     const dep = prog('in vec3 aP; uniform vec3 uA,uB,uD; uniform float uR; void main(){ gl_Position=vec4(dot(aP,uA)/uR,dot(aP,uB)/uR,-dot(aP,uD)/uR,1.); }', 'void main(){}');
     const SMS = 768, sm = gl.createTexture(), fb = gl.createFramebuffer();
@@ -932,7 +941,7 @@
 
     /* --- marquee: one line of months, the active one centered --- */
     const track = $('#mq');
-    const mqItem = (m, k) => `<span class="mq-item" data-k="${k}"><span class="mq-val">${fmt.idx(m.ecci)}</span><span class="mq-sep"></span><span>${esc(m.label)}</span><sup>(${m.preliminary ? 'Preliminary' : fmt.s1(m.change)})</sup></span>`;
+    const mqItem = (m, k) => `<span class="mq-item" data-k="${k}"><span class="mq-val">${fmt.idx(m.ecci)}</span><span class="mq-sep"></span><span>${esc(m.label)}</span><sup>(${fmt.s1(m.change)}${m.preliminary ? ', preliminary' : ''})</sup></span>`;
     track.innerHTML = months.map(mqItem).join('');
     const mqEls = $$('.mq-item', track);
     let mqActive = -1, mqC = [], mqX = null;
@@ -987,7 +996,7 @@
       const H = k === 0 ? 'h1' : 'p';
       cap.innerHTML = `<span class="mono-label bracket cap-tag">${esc(f.tag)}</span>
         <${H} class="headline">${esc(headline(m))} ${SCALE_SENTENCE}</${H}>
-        <div class="released">Released ${esc(longDate(D.released))}${f.i === latestI ? ` · Next release: ${esc(D.next_release)}` : ''}</div>
+        <div class="released">${esc(relLine(D, m))}${f.i === latestI ? ` · Next release: ${esc(D.next_release)}` : ''}</div>
         <div class="scale-note">A monthly measure of conditions for Americans aged 16–29</div>
         <div class="scale-note">100 = 2018–19 average · 10 points = 1 SD (2015–19) · Lower = worse</div>`;
       p.appendChild(cap);
@@ -1282,6 +1291,7 @@
     addEventListener('scroll', () => { lastScrollEvt = performance.now(); if (!auto) lastInput = lastScrollEvt; }, { passive: true });
     function glide(to, dur, ease) {
       document.documentElement.style.scrollBehavior = 'auto';
+      if (reduced()) { scrollTo(0, to); return; }   // reduced motion: jump, don't glide
       auto = { from: scrollY, to, t0: performance.now(), dur, ease: ease || easeGlide };
     }
     const pSpring = { v: 0 }, easeSettle = t => { const a = 1 - t; return 1 - a * a * a * (1 + 3 * t); };   // starts and ends at rest, quick to answer
@@ -1329,7 +1339,7 @@
       /* Going in runs on a clock, going out on the scroll (measured on Stripe, frame by frame). Once the painting has closed, the row springs up by
          itself, and when it stands the book turns to show its cover. Scrolling back, the row sinks with the scroll while the book keeps its cover
          to the viewer and leans straight back into the painting; it does not go through its spine again. */
-      if (!landing) { rowA.up = rowA.face = true; rowA.s = 0; rowA.t = 1; rowA.peak = 1; }
+      if (!landing) { const on = f >= 0.385; rowA.up = rowA.face = on; rowA.s = on ? 0 : 1; rowA.t = on ? 1 : 0; rowA.peak = 1; }   // reduced motion: the shelf is simply there or not (it used to stand over the paintings too)
       else {
         if (lastOpen < 0 && f > 0.5) { rowA.up = rowA.face = true; rowA.s = 0; rowA.t = 1; rowA.peak = f; }   // opened on the shelf: no entrance
         if (f >= 0.385 && !rowA.up) { rowA.up = true; rowA.fresh = true; rowA.peak = f; }
@@ -1438,7 +1448,7 @@
         });
         shelf.style.opacity = '';
         shelf.style.pointerEvents = ready ? 'auto' : 'none';
-        shelf.style.visibility = p > nF - 2.2 ? 'visible' : 'hidden';   // painted one step early, parked below the fold
+        shelf.style.visibility = p > nF - 2.2 && (landing || rowA.up) ? 'visible' : 'hidden';   // painted one step early, parked below the fold (reduced motion: only once it is there)
         if (shelf.inert === ready) shelf.inert = !ready;
         shelfFloor.style.opacity = asm.toFixed(3);
         if (ready) { const fb = $('.book', slots[selected]); if (fb) lightBook(fb, -my * 4, mx * 10, 0); }
@@ -1461,8 +1471,10 @@
     const bar = $('#bottom-bar'), barNow = $('#bar-now'), barOpen = $('#bar-open'), barView = $('#bar-view');
     let barI = -1, tintT = 0;
     function setBar(i) {
-      const footTop = $('.site-footer').getBoundingClientRect().top;
-      bar.classList.toggle('is-hidden', footTop < innerHeight - 10);
+      const footTop = $('.site-footer').getBoundingClientRect().top, fd = $('#findings'), fdTop = fd ? fd.getBoundingClientRect().top : Infinity;
+      // the bar names the book in front of you, so it leaves once the books do (else it reads as the latest figure while you read Findings)
+      const off = footTop < innerHeight - 10 || fdTop < innerHeight * 0.6;
+      if (bar.classList.contains('is-hidden') !== off) { bar.classList.toggle('is-hidden', off); bar.inert = off; }   // hidden off-screen, so keep it out of the Tab order
       if (i === barI) return;
       // on the shelf the colour waits for the book to get there, then goes straight to it; the ones passed on the way are skipped
       clearTimeout(tintT);
@@ -1591,16 +1603,16 @@
         { title: 'Where it stands', line: { v: months.map(q => q.ecci), i, a: shortLabel(months[0].month), b: `${shortLabel(months[N - 1].month)} (P)` }, foot: 'P = preliminary.' },
         { title: 'Every reading', on: i, rows: months.map(q => [q.label, fmt.idx(q.ecci) + (q.preliminary ? ' P' : '')]) },
         { title: m.note ? 'Data note' : 'How to read it', text: [m.note || '100 is the average of conditions in 2018–2019. Ten points is one standard deviation of the index over 2015–2019. Lower means worse conditions for young consumers.'] },
-        { title: 'About this volume', text: [`Released ${longDate(D.released)}. Data as of ${longDate(D.vintage)}.`, `On the cover: ${design(i).by}.${design(i).plate ? ' Public domain, Art Institute of Chicago.' : ''}`] }];
+        { title: 'About this volume', text: [`${relLine(D, m)}. Data as of ${longDate(D.vintage)}.`, `On the cover: ${design(i).by}.${design(i).plate ? ' Public domain, Art Institute of Chicago.' : ''}`] }];
       toPrint = faces.map((f, n) => n);
       dWrap.appendChild(b); dk.book = b; dk.bd = Math.round(geo.bh * 0.115);
       dCol.setAttribute('aria-label', `${m.label} release`);
       dCol.innerHTML = `<button type="button" class="desk__esc mono-label">← [Esc] ${dk.src === 'shelf' ? 'To shelf' : 'To home'}</button>
-        <section><span class="mono-label bracket">Release + reading</span><h2>${esc(m.label)}</h2><p class="desk__by">+ ${fmt.idx(m.ecci)}${m.preliminary ? ' preliminary' : ''}, ${fmt.s1(m.change)} from the prior month +</p></section>
+        <section><span class="mono-label bracket">Release + reading</span><h2>${esc(m.label)}</h2><p class="desk__by">ECCI-EC ${fmt.idx(m.ecci)}${m.preliminary ? ' (preliminary)' : ''} · ${fmt.s1(m.change)} from the prior month</p></section>
         <section><span class="mono-label bracket">Release text</span><p class="desk__body">${esc(m.release_text)}</p>${m.note ? `<p class="desk__fine">Data note: ${esc(m.note)}</p>` : ''}</section>
         <section><span class="mono-label bracket">What moved the index</span>${contribTable(m)}<p class="desk__fine">${SCALE_SENTENCE} Contributions are in index points.</p></section>
         <section><div class="pill-row"><button type="button" class="pill" data-read>+ Open book +</button><a class="pill" href="releases.html#${m.month}">+ Compare all releases +</a></div></section>
-        <section><span class="mono-label bracket">Dates</span><p class="desk__fine">Released ${esc(longDate(D.released))}. Vintage ${esc(longDate(D.vintage))}.${i === latestI ? ` Next release: ${esc(D.next_release)}.` : ''}</p></section>`;
+        <section><span class="mono-label bracket">Dates</span><p class="desk__fine">${esc(relLine(D, m))}. Vintage ${esc(longDate(D.vintage))}.${i === latestI ? ` Next release: ${esc(D.next_release)}.` : ''}</p></section>`;
       dCol.scrollTop = 0;
     }
     /** the shelf book's on-screen pose, so the lifted copy starts exactly on top of it */
@@ -1678,7 +1690,9 @@
       const f = (1 - smooth01(o) * 0.75) * r, M = m3mul(m3rotY(mx * 15 * f), m3mul(m3rotX(-my * 7 * f), qToCss(Q)));
       dWrap.style.transform = `translate3d(${(cx - geo.vw / 2).toFixed(2)}px,${(cy - geo.bh / 2).toFixed(2)}px,0) ${m3css(M)} scale(${sc.toFixed(5)})`;
       lightBookM(dk.book, M);
-      castShadow(dShadow.firstElementChild, M, cx, cy, sc, geo.bh * 0.115, o * (geo.bw + dk.bd));
+      // the open half's shadow follows the cover's own angle (it used to follow o, which outlives the cover: a stale shadow stayed after it shut)
+      const ovS = clamp((o - 0.16) / 0.84, 0, 1), bS = Math.PI * (ovS * ovS * (3 - 2 * ovS) * 0.5 + ovS * 0.5);
+      castShadow(dShadow.firstElementChild, M, cx, cy, sc, geo.bh * 0.115, (1 - Math.cos(bS)) / 2 * (geo.bw + dk.bd));
       const sh = dk.src === 'shelf' ? smooth01(r / 0.5) : 1; dShadow.style.opacity = sh.toFixed(3);
       if (dk.src === 'shelf') slots[dk.i]._sh = 1 - sh;
       const gl = !!reader && o > 0.0005;
@@ -1776,8 +1790,15 @@
       }
       stage.classList.add('in-desk', 'from-' + dk.src); if (dk.src === 'shelf') slots[i].classList.add('is-lifted');
       stage.inert = true;
+      // everything behind the open book is out of reach too, so Tab stays with the book (the header and bottom bar still work)
+      dk.behind = [...document.body.children].filter(e => e !== deskEl && !e.matches('.site-header, .bottom-bar, script, .skip-link') && !e.inert);
+      dk.behind.forEach(e => { e.inert = true; });
       deskTween(mode === 'read' ? { r: 1, t: 0, o: 1 } : { r: 1, t: 1, o: 0 }, 0.125);
-      if (mode === 'details') dCol.focus({ preventScroll: true });
+      // after the click that opened it has finished (else the browser puts focus back on the page)
+      let tries = 0; const grab = () => {          // retried until it takes: the panel only becomes focusable as it fades in
+        if (!dk.on || dk.closing || deskEl.contains(document.activeElement) || ++tries > 150) return;
+        (dk.mode === 'details' ? dCol : $('.desk__pager button', deskEl) || dCol).focus({ preventScroll: true }); requestAnimationFrame(grab);
+      }; requestAnimationFrame(grab);
     }
     /* whatever is in front of you is laid out before you ask for it */
     setInterval(() => {
@@ -1789,6 +1810,7 @@
     function closeDesk(after, instant) {
       if (!dk.on || dk.closing) return;
       dk.closing = true;
+      if (/^#release-/.test(location.hash)) try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { /* file:// */ }
       const shelfSide = dk.src === 'shelf';
       deskMode('');
       stage.classList.add('desk-closing');
@@ -1796,7 +1818,7 @@
         dk.on = false; dk.closing = false; deskEl.hidden = true;
         stage.classList.remove('in-desk', 'from-hero', 'from-shelf', 'desk-closing'); slots.forEach(s => { s.classList.remove('is-lifted'); s._sh = 1; });
         row.style.transform = ''; rowY = 0; mqBox.style.right = ''; deskTint(0);
-        stage.inert = false; document.documentElement.classList.remove('desk-on'); busy = false; lastInput = performance.now(); lastP = -1;
+        stage.inert = false; if (dk.behind) { dk.behind.forEach(e => { e.inert = false; }); dk.behind = null; } document.documentElement.classList.remove('desk-on'); busy = false; lastInput = performance.now(); lastP = -1;
         if (dk.back && dk.back.isConnected && !after) dk.back.focus({ preventScroll: true, focusVisible: dk.byKey });
         after && after();
       });
@@ -1840,6 +1862,7 @@
       if (lensEl.hidden) return;
       if (q > nF - 1 + 0.06) return lens(false);
       const k = clamp(Math.round(q), 0, nF - 1), box = $('.lens__in', lensEl), R = Math.min(geo.vh * 0.31, geo.vw * 0.3);
+      if (lensK >= 0 && k !== lensK) return lens(false);   // scrolled on to another painting: put it away rather than leave an empty ring behind
       if (k !== lensK) {
         lensK = k; box.innerHTML = '';
         const pl = document.createElement('div'); pl.className = 'lens__panel'; pl.style.cssText = `top:${geo.pTop}px;height:${geo.pH}px`;
@@ -1852,7 +1875,9 @@
       if (lensHold && (lensHold[0] !== tmx || lensHold[1] !== tmy)) lensHold = null;
       lensEl.classList.toggle('is-off', !lensHold && !src.matches(':hover'));     // off the book it is only a thin ring
       const e = lensHold ? 0 : 1 - Math.exp(-dt * 16); lensX +=((tmx + 1) / 2 * innerWidth - lensX) * e; lensY += ((tmy + 1) / 2 * innerHeight - lensY) * e;
-      lensEl.style.cssText = `width:${2 * R}px;height:${2 * R}px;transform:translate3d(${(lensX - R).toFixed(1)}px,${(lensY - R).toFixed(1)}px,0)`;
+      // only over the painting: where the disc runs past it (the marquee, the header) the real page shows, not invented painting
+      const cT = Math.max(0, geo.pTop - (lensY - R)), cB = Math.max(0, (lensY + R) - (geo.pTop + geo.pH));
+      lensEl.style.cssText = `width:${2 * R}px;height:${2 * R}px;transform:translate3d(${(lensX - R).toFixed(1)}px,${(lensY - R).toFixed(1)}px,0);clip-path:inset(${cT.toFixed(1)}px 0 ${cB.toFixed(1)}px 0 round ${R.toFixed(0)}px)`;
       box.style.transform = `translate3d(${(R - lensX * LENS_Z).toFixed(1)}px,${(R - lensY * LENS_Z).toFixed(1)}px,0) scale(${LENS_Z})`;
     }
     addEventListener('click', e => { if (!lensEl.hidden && !e.target.closest('.zoom-btn')) lens(false); }, true);   // a click anywhere puts it away
@@ -1942,6 +1967,10 @@
     const mon = k => { const { y, m } = parts(k); return `${MONTHS[m - 1]} ${y}`; };
     for (const h of [6, 12]) { const r = B.results[`h${h}`].no_covid; put(`b${h}n`, less(r.vs_none['ar+ecci'])); put(`b${h}a`, less(r.vs_ar['ar+ecci'])); put(`p${h}n`, p(r.vs_none['ar+ecci'].p_cw)); put(`p${h}a`, p(r.vs_ar['ar+ecci'].p_cw)); }
     const a1 = A.results.youth_1.no_covid.vs_none['ar+ecci'], a3 = A.results.youth_3.no_covid.vs_none['ar+ecci'];
+    for (const h of [6, 12]) { const R = B.results[`h${h}`]; put(`d${h}n`, p(R.no_covid.vs_none['ar+ecci'].p_dm)); put(`d${h}a`, p(R.no_covid.vs_ar['ar+ecci'].p_dm));
+      put(`s${h}`, p(R.since_2022.vs_none['ar+ecci'].p_cw)); put(`r${h}s`, R.since_2022.vs_none['ar+ecci'].rmse_ratio.toFixed(2)); put(`r${h}all`, R.all.vs_none['ar+ecci'].rmse_ratio.toFixed(2)); }
+    const u1 = A.results.youth_1.no_covid.vs_none['ar+us'], u3 = A.results.youth_3.no_covid.vs_none['ar+us'];
+    put('u1', less(u1)); put('u3', less(u3));
     put('n1', less(a1)); put('n3', less(a3)); put('cn1', p(a1.p_cw)); put('cn3', p(a3.p_cw)); put('pn1', p(a1.p_dm)); put('pn3', p(a3.p_dm));
     put('seen', longDate(B.seen_on)); put('rev', A.revisions_since_2022.mean_abs.toFixed(1)); put('revmax', A.revisions_since_2022.max_abs.toFixed(0));
     put('cov6', pct(C.backtest2_youth_6.share)); put('cov12', pct(C.backtest2_youth_12.share));
@@ -2019,7 +2048,7 @@
         <div class="release__main">
           <span class="mono-label bracket">Release ${months.length - n} of ${months.length}${m.preliminary ? ' · Preliminary' : ''}</span>
           <h2 class="display-l" id="t-${m.month}">${esc(releaseTitle(m))}</h2>
-          <div class="meta-row"><span><b>ECCI-EC</b>[${fmt.idx(m.ecci)}]</span><span><b>Change</b>[${fmt.s1(m.change)}]</span><span><b>Released</b>[${esc(longDate(D.released))}]</span></div>
+          <div class="meta-row"><span><b>ECCI-EC</b>[${fmt.idx(m.ecci)}]</span><span><b>Change</b>[${fmt.s1(m.change)}]</span><span><b>${m === months[months.length - 1] ? 'Released' : 'Back-calculated'}</b>[${esc(longDate(D.released))}]</span></div>
           <div class="body-copy"><p>${esc(m.release_text)}</p></div>
           ${m.note ? `<div class="note-box"><span class="mono-label bracket">Data note</span>${esc(m.note)}</div>` : ''}
           <div class="pill-row" style="margin-top:22px"><a class="pill" href="index.html#release-${m.month}">+ Open the book +</a></div>

@@ -159,7 +159,7 @@
       "month": "2025-12",
       "label": "December 2025",
       "ecci": 80.0,
-      "change": -1.3,
+      "change": -1.4,
       "sub": {
         "LSI": -2.25,
         "RIM": -0.65,
@@ -184,13 +184,13 @@
       "preliminary": false,
       "note": null,
       "note_short": null,
-      "release_text": "The index fell 1.3 points to 80.0, from 81.4 in November. Labor security weakened: the retail hires rate fell to 3.5%, and teen (16–19) unemployment averaged 15.6% over October–December. Lower gasoline prices ($2.89 a gallon) partly offset the decline."
+      "release_text": "The index fell 1.4 points to 80.0, from 81.4 in November. Labor security weakened: the retail hires rate fell to 3.5%, and teen (16–19) unemployment averaged 15.6% over October–December. Lower gasoline prices ($2.89 a gallon) partly offset the decline."
     },
     {
       "month": "2026-01",
       "label": "January 2026",
       "ecci": 84.8,
-      "change": 4.7,
+      "change": 4.8,
       "sub": {
         "LSI": -1.81,
         "RIM": -0.52,
@@ -215,13 +215,13 @@
       "preliminary": false,
       "note": null,
       "note_short": null,
-      "release_text": "The index rose 4.7 points to 84.8, from 80.0 in December. Prices calmed broadly: gasoline averaged $2.81 a gallon, 9.1% below a year earlier, and used-car prices fell 2.0% over the year. The personal saving rate rose to 5.6% from 5.0%, and unemployment for 20- to 24-year-olds fell to 7.0%."
+      "release_text": "The index rose 4.8 points to 84.8, from 80.0 in December. Prices calmed broadly: gasoline averaged $2.81 a gallon, 9.1% below a year earlier, and used-car prices fell 2.0% over the year. The personal saving rate rose to 5.6% from 5.0%, and unemployment for 20- to 24-year-olds fell to 7.0%."
     },
     {
       "month": "2026-02",
       "label": "February 2026",
       "ecci": 88.2,
-      "change": 3.5,
+      "change": 3.4,
       "sub": {
         "LSI": -1.96,
         "RIM": -0.56,
@@ -246,13 +246,13 @@
       "preliminary": false,
       "note": null,
       "note_short": null,
-      "release_text": "The index rose 3.5 points to 88.2, its highest reading since publication began in August 2025. Spending drove the gain: inflation-adjusted sales in youth-heavy categories grew 4.6% from a year earlier, up from 2.1% in January. Gasoline remained cheap at $2.91 a gallon, 7.1% below February 2025."
+      "release_text": "The index rose 3.4 points to 88.2, its highest reading since the series begins in August 2025. Spending drove the gain: inflation-adjusted sales in youth-heavy categories grew 4.6% from a year earlier, up from 2.1% in January. Gasoline remained cheap at $2.91 a gallon, 7.1% below February 2025."
     },
     {
       "month": "2026-03",
       "label": "March 2026",
       "ecci": 79.3,
-      "change": -9.0,
+      "change": -8.9,
       "sub": {
         "LSI": -1.55,
         "RIM": -1.97,
@@ -277,7 +277,7 @@
       "preliminary": false,
       "note": null,
       "note_short": null,
-      "release_text": "The index fell 9.0 points to 79.3, from 88.2 in February, its largest one-month decline since publication began in August 2025. Gasoline jumped to $3.64 a gallon, 16.1% above a year earlier, and consumer price inflation rose to 3.2%, matching leisure and hospitality pay growth and erasing its real gains. Inflation-adjusted spending growth slowed to 2.6% from 4.6%."
+      "release_text": "The index fell 8.9 points to 79.3, from 88.2 in February, its largest one-month decline since the series begins in August 2025. Gasoline jumped to $3.64 a gallon, 16.1% above a year earlier, and consumer price inflation rose to 3.2%, matching leisure and hospitality pay growth and erasing its real gains. Inflation-adjusted spending growth slowed to 2.6% from 4.6%."
     },
     {
       "month": "2026-04",
@@ -339,7 +339,7 @@
       "preliminary": false,
       "note": null,
       "note_short": null,
-      "release_text": "The index fell 1.9 points to 73.4, its lowest reading since publication began in August 2025. Gasoline averaged $4.48 a gallon, 35.2% above May 2025, and consumer prices rose 4.1% over the year, outpacing hourly earnings growth in both leisure and hospitality (3.9%) and retail (3.5%)."
+      "release_text": "The index fell 1.9 points to 73.4, its lowest reading since the series begins in August 2025. Gasoline averaged $4.48 a gallon, 35.2% above May 2025, and consumer prices rose 4.1% over the year, outpacing hourly earnings growth in both leisure and hospitality (3.9%) and retail (3.5%)."
     },
     {
       "month": "2026-06",
@@ -469,7 +469,7 @@
       "month": "2026-10",
       "label": "October 2026",
       "ecci": 75.2,
-      "change": -1.6,
+      "change": -1.5,
       "sub": {
         "LSI": -2.12,
         "RIM": -2.35,
@@ -494,13 +494,13 @@
       "preliminary": false,
       "note": null,
       "note_short": null,
-      "release_text": "The index fell 1.6 points to 75.2, from 76.7 in September. Spending momentum cooled: inflation-adjusted sales in youth-heavy categories grew 3.4% from a year earlier, down from 4.7%. Gasoline stayed high at $4.31 a gallon, 34.3% above October 2025, and consumer prices rose 3.9% over the year."
+      "release_text": "The index fell 1.5 points to 75.2, from 76.7 in September. Spending momentum cooled: inflation-adjusted sales in youth-heavy categories grew 3.4% from a year earlier, down from 4.7%. Gasoline stayed high at $4.31 a gallon, 34.3% above October 2025, and consumer prices rose 3.9% over the year."
     },
     {
       "month": "2026-11",
       "label": "November 2026",
       "ecci": 79.2,
-      "change": 4.1,
+      "change": 4.0,
       "sub": {
         "LSI": -1.97,
         "RIM": -2.65,
@@ -525,7 +525,7 @@
       "preliminary": true,
       "note": null,
       "note_short": null,
-      "release_text": "The ECCI-EC rose 4.1 points to 79.2 in November, from 75.2 in October. Price calm drove the gain: regular gasoline averaged $3.82 a gallon, down from $4.31 in October, and the 5-year breakeven inflation rate fell to 2.24%, its lowest since August 2025. Used-car prices were 5.0% below a year earlier. Real income weighed on the index: retail hourly earnings grew 2.4% over the year, against 3.7% consumer price inflation. Preliminary: 10 of 25 inputs had not been released by December 17 (JOLTS hires and openings, credit card APR and delinquency, the personal saving rate, and three retail sales categories). They are held at their last published values and will be replaced next month."
+      "release_text": "The ECCI-EC rose 4.0 points to 79.2 in November, from 75.2 in October. Price calm drove the gain: regular gasoline averaged $3.82 a gallon, down from $4.31 in October, and the 5-year breakeven inflation rate fell to 2.24%, its lowest since October 2024. Used-car prices were 5.0% below a year earlier. Real income weighed on the index: retail hourly earnings grew 2.4% over the year, against 3.7% consumer price inflation. Preliminary: 10 of 25 inputs had not been released by December 17 (JOLTS hires and openings, credit card APR and delinquency, the personal saving rate, and three retail sales categories). They are held at their last published values and will be replaced next month."
     }
   ]
 }

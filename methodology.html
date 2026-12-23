@@ -35,7 +35,7 @@
     <h1 class="display-xl fill-words">Methodology:</h1>
     <p class="intro">Sources, construction, limitations and changes. The current calculation is version 2.0.</p>
     <nav class="toc" aria-label="On this page" style="margin-top:26px">
-      <a href="#measures">What it measures</a><a href="#reading">Reading the number</a><a href="#dimensions">The five dimensions</a><a href="#built">How it's built</a><a href="#checks">Does it hold up?</a><a href="#forecast">Can it see ahead?</a><a href="#cannot">What it can't tell you</a><a href="#timing">Timing and revisions</a><a href="#notes">Data notes</a><a href="#limitations">Known limitations</a><a href="#changelog">Changelog</a>
+      <a href="#measures">What it measures</a><a href="#reading">Reading the number</a><a href="#dimensions">The five dimensions</a><a href="#built">How it's built</a><a href="#checks">Does it hold up?</a><a href="#forecast">Can it see ahead?</a><a href="#cannot">What it can't tell you</a><a href="#timing">Timing and revisions</a><a href="#notes">Data notes</a><a href="#limitations">Known limitations</a><a href="#cite">Cite and download</a><a href="#changelog">Changelog</a>
     </nav>
   </div>
   <div class="method">
@@ -75,12 +75,12 @@
   <section class="method-sec" id="forecast" data-label="Can it see ahead?" data-fc-block hidden>
     <div><span class="mono-label bracket">Forecast test</span><h2>Can it see ahead?</h2></div>
     <div><div class="body-copy">
-      <p><strong>Yes, six months out: it improves forecasts of youth unemployment.</strong> We replayed every month from January 2016 as a forecaster would have seen it, using only data published by the 20th of the following month (archived in ALFRED), and the index as it could have been computed then. Each test was written down before it was run, and every result is shown here.</p>
+      <p><strong>Some evidence, six months out: it improves forecasts of youth unemployment in normal times, but the case is not settled.</strong> We replayed every month from January 2016 as a forecaster would have seen it, using only data published by the 20th of the following month (archived in ALFRED), and the index as it could have been computed then. The first test (one and three months ahead) failed its written-down bar. The second test (six and twelve months ahead) was written down before it was run, but it was designed after the first one failed, and the choice of which statistical test decides was also made after seeing the first results. <a href="docs/forecast-protocol.md">The test plan</a> records both.</p>
       <ul class="f-list">
-        <li><b>Six months ahead,</b> forecasting the three-month average unemployment rate for ages 20–24, the index model's typical miss was <span data-fc="b6n"></span> smaller than assuming no change and <span data-fc="b6a"></span> smaller than the rate's own recent trend (Clark–West p = <span data-fc="p6n"></span> and <span data-fc="p6a"></span>).</li>
-        <li><b>Twelve months ahead,</b> it was <span data-fc="b12n"></span> and <span data-fc="b12a"></span> smaller (p = <span data-fc="p12n"></span> and <span data-fc="p12a"></span>). All four results hold after correcting for running four tests.</li>
-        <li><b>One and three months ahead,</b> forecasting the single-month rate, it was <span data-fc="n1"></span> and <span data-fc="n3"></span> smaller than no change (Clark–West p = <span data-fc="cn1"></span> and <span data-fc="cn3"></span>). The stricter Diebold–Mariano test does not confirm these short-range gains (p = <span data-fc="pn1"></span> and <span data-fc="pn3"></span>); a single month's rate carries about half a point of survey noise.</li>
-        <li><b>The limits.</b> These comparisons leave out the 2020 pandemic months, which no model foresaw; with them included, no model beat assuming no change. Since 2022, the twelve-month forecast has not beaten no change.</li>
+        <li><b>Six months ahead,</b> forecasting the three-month average unemployment rate for ages 20–24, the index model's typical miss was <span data-fc="b6n"></span> smaller than assuming no change and <span data-fc="b6a"></span> smaller than the rate's own recent trend. The decisive Clark–West test gives p = <span data-fc="p6n"></span> and <span data-fc="p6a"></span>. The stricter Diebold–Mariano test confirms the gain over the trend (p = <span data-fc="d6a"></span>) but not over no change (p = <span data-fc="d6n"></span>).</li>
+        <li><b>Twelve months ahead,</b> it was <span data-fc="b12n"></span> and <span data-fc="b12a"></span> smaller (Clark–West p = <span data-fc="p12n"></span> and <span data-fc="p12a"></span>; Diebold–Mariano p = <span data-fc="d12n"></span> and <span data-fc="d12a"></span>). All four Clark–West results pass after correcting for running four tests, the twelve-month one against no change only just.</li>
+        <li><b>One and three months ahead,</b> forecasting the single-month rate, it was <span data-fc="n1"></span> and <span data-fc="n3"></span> smaller than no change (Clark–West p = <span data-fc="cn1"></span> and <span data-fc="cn3"></span>; Diebold–Mariano p = <span data-fc="pn1"></span> and <span data-fc="pn3"></span>, not significant). A model that uses the overall unemployment rate instead of the index does as well or better (<span data-fc="u1"></span> and <span data-fc="u3"></span> smaller), so at short range the index adds nothing new.</li>
+        <li><b>The limits.</b> These comparisons leave out the 2020 pandemic months, which no model foresaw. With them included, the index model does worse than assuming no change (its typical miss is <span data-fc="r6all"></span> and <span data-fc="r12all"></span> times as large at six and twelve months). Since 2022, the six-month forecast has only matched no change (ratio <span data-fc="r6s"></span>, p = <span data-fc="s6"></span>) and the twelve-month forecast has been worse (ratio <span data-fc="r12s"></span>).</li>
       </ul>
       <h3>Experimental forecast</h3>
       <p>Three-month average unemployment rate for ages 20–24, made with data seen on <span data-fc="seen"></span>. The range spans the middle 80% of the model's past misses. Checked in real time, ranges built this way held the actual value <span data-fc="cov6"></span> of the time six months ahead and <span data-fc="cov12"></span> twelve months ahead, so the true uncertainty is wider than shown. This is a research test of the index, not an official forecast.</p></div>
@@ -94,7 +94,7 @@
     <div><ul class="f-list">
           <li><b>How people feel.</b> Over 12-month changes it has almost no relationship with the University of Michigan sentiment index (correlation <span data-f="sent"></span>).</li>
           <li><b>Everything about young people alone.</b> Credit card rates, delinquencies and saving are reported for all ages.</li>
-          <li><b>How extreme card rates are.</b> They have sat at the method's limit since <span data-f="capsince"></span>. Without that limit the latest reading would be <span data-f="nocap"></span>.</li>
+          <li><b>How extreme card rates are.</b> They have sat at the method's limit since <span data-f="capsince"></span>. With the limit removed from every input (card rates are the one that moves most), the latest reading would be <span data-f="nocap"></span>.</li>
         </ul></div>
   </section>
   <section class="method-sec" id="timing" data-label="Release timing and revisions">
@@ -111,9 +111,18 @@
 <li><strong>Household finance is at its floor.</strong> Card APRs (about 21%) and delinquency rates are far above 2015–2019 norms, so those inputs sit at the −3 cap. This dimension currently can't register further deterioration or modest improvement. A revised reference window is under review.</li>
 <li><strong>Not every input is youth-specific.</strong> Credit, price and spending inputs are economy-wide or category-level. Participation for 25–29 uses the 25–54 rate as a proxy. Delinquency data available by age covers 18–29, not 16–29.</li>
 <li><strong>The rent series is not new-lease rent.</strong> It measures rent of primary residence (all leases), which lags market rents.</li>
-<li><strong>Behavior in extreme episodes.</strong> In spring 2020, a jump in average hourly earnings (driven by low-wage job losses) and collapsing gasoline prices partly offset the labor-market collapse. The index understates how severe that period was. Readers should interpret 2020 readings with care.</li>
+<li><strong>Behavior in extreme episodes.</strong> In spring 2020, a jump in average hourly earnings (driven by low-wage job losses) and collapsing gasoline prices partly offset the labor-market collapse. Together with relief payments that lifted spending and savings, these push the index the wrong way: the rebuilt history reads above 100 from April 2020 through 2021 (as high as 132 in 2021), while youth unemployment was at its worst. The index does not measure a sudden shock like that one correctly, and its 2020–21 readings should not be read as good conditions.</li>
 <li><strong>Measured, not surveyed.</strong> The index contains no expectations data.</li>
 </ul></div>
+  </section>
+  <section class="method-sec" id="cite" data-label="Cite and download">
+    <div><span class="mono-label bracket">Cite and download</span><h2>Cite and download</h2></div>
+    <div class="body-copy">
+      <p>Cite the index as:</p>
+      <p class="cite-line">Pendeyala, Eswar Praneeth. 2026. <i>Emerging Consumer Confidence Index (ECCI-EC)</i>, methodology v2.0, data vintage December 17, 2026. https://ecci-ec.vercel.app</p>
+      <p>Name the month and say "preliminary" when you quote November 2026: its value can change when the missing inputs are published. Months before November 2026 were calculated back from the December 17, 2026 data; they were not published at the time.</p>
+      <div class="pill-row" style="margin-top:18px"><a class="pill" href="data/ecci.csv" download>+ Every month (CSV) +</a><a class="pill" href="data/ecci.json">+ Full data (JSON) +</a><a class="pill" href="data/forecast2.json">+ Forecast results (JSON) +</a></div>
+    </div>
   </section>
   <section class="method-sec" id="changelog" data-label="Changelog">
     <div><span class="mono-label bracket">Changelog</span><h2>Changelog</h2></div>
@@ -125,7 +134,7 @@
   <p class="manifesto fill-words">The ECCI-EC tracks the economic conditions young Americans (ages 16–29) face, using only public, non-survey data. It combines 25 monthly indicators into five dimensions and then into one headline number: what is happening to jobs, pay, prices, credit and spending.</p>
   <div class="footer-cols">
     <p class="footer-sources">ECCI-EC is an independent research index. Data: U.S. Bureau of Labor Statistics, U.S. Census Bureau, Federal Reserve Board, U.S. Energy Information Administration, Bureau of Economic Analysis, via FRED (Federal Reserve Bank of St. Louis). Series vintage: December 17, 2026.</p>
-    <nav class="footer-links" aria-label="Footer"><a href="index.html">Home</a><span class="sep">|</span><a href="index.html#findings">Findings</a><span class="sep">|</span><a href="releases.html">Releases</a><span class="sep">|</span><a href="methodology.html">Methodology</a><span class="sep">|</span><a href="data/ecci.json">Data (JSON)</a><span class="sep">|</span><a href="about.html">About</a></nav>
+    <nav class="footer-links" aria-label="Footer"><a href="index.html">Home</a><span class="sep">|</span><a href="index.html#findings">Findings</a><span class="sep">|</span><a href="releases.html">Releases</a><span class="sep">|</span><a href="methodology.html">Methodology</a><span class="sep">|</span><a href="methodology.html#cite">Cite &amp; data</a><span class="sep">|</span><a href="about.html">About</a></nav>
   </div>
   <div class="footer-base">
     <div>Emerging Consumer Confidence Index<br>ECCI-EC · Methodology v2.0</div>

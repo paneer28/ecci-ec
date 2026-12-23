@@ -19,9 +19,10 @@ scripts/fetch_vintages.py  Downloads each input as it stood on past dates (ALFRE
 scripts/backtest.py        Tests forecasts using only data available at the time (plan: docs/forecast-protocol.md)
 scripts/backtest2.py       The second, pre-planned forecast test
 scripts/coverage.py        Checks the forecast ranges in real time
+scripts/make_csv.py        Writes data/ecci.csv (every month, for spreadsheets) from data/ecci.json
 ```
 
-Each month after the new data are out: `python3 scripts/fetch_vintages.py`, then `backtest.py`, `backtest2.py` and `coverage.py`. The methodology page reads the results itself.
+Each month after the new data are out: `python3 scripts/fetch_vintages.py`, then `backtest.py`, `backtest2.py`, `coverage.py` and `make_csv.py`. The methodology page reads the results itself.
 
 ## Preview locally
 
